@@ -56,18 +56,32 @@ class AutonomousForecaster:
         self,
         gemini_api_key: str | None = None,
         openrouter_api_key: str | None = None,
+        github_models_token: str | None = None,
         gemini_model: str = "gemini-3.5-flash-lite",
         secondary_gemini_model: str = "gemini-3.1-flash-lite",
-        openrouter_model: str = "anthropic/claude-sonnet-4",
+        github_models_candidates: tuple[str, ...] = (
+            "openai/gpt-4.1",
+            "openai/gpt-4o",
+            "deepseek/deepseek-r1",
+        ),
+        openrouter_model: str | None = None,
     ) -> None:
         self.gemini_api_key = (gemini_api_key if gemini_api_key is not None else os.getenv("GEMINI_API_KEY", "")).strip()
         self.openrouter_api_key = (
             openrouter_api_key if openrouter_api_key is not None else os.getenv("OPENROUTER_API_KEY", "")
         ).strip()
+        self.github_models_token = (
+            github_models_token
+            if github_models_token is not None
+            else (os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN", ""))
+        ).strip()
         self.gemini_model = gemini_model
         self.secondary_gemini_model = secondary_gemini_model
-        self.openrouter_model = openrouter_model
+        self.github_models_candidates = github_models_candidates
+        resolved_or = openrouter_model if openrouter_model is not None else os.getenv("OPENROUTER_MODEL", "openrouter/free")
+        self.openrouter_model = resolved_or.strip() or "openrouter/free"
         self._search_grounding_available = True
+        self._github_models_available = True
 
     def _build_prompt(
         self,
@@ -181,6 +195,80 @@ Finish with a single fenced ```json block matching:
         assert last_exc is not None
         raise last_exc
 
+    def _call_github_models(self, prompt: str, temperature: float = 0.3) -> tuple[str, str]:
+        """Call free GitHub Models cross-vendor endpoint (OpenAI GPT-4.1/4o, DeepSeek R1)."""
+        if not self.github_models_token or not self._github_models_available:
+            raise RuntimeError("github_models_unavailable")
+        headers = {
+            "Authorization": f"Bearer {self.github_models_token}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        }
+        saw_rate_limit = False
+        last_err = "github_models_no_candidate_succeeded"
+        with httpx.Client(timeout=45.0, follow_redirects=True) as client:
+            for model_id in self.github_models_candidates:
+                try:
+                    resp = client.post(
+                        "https://models.github.ai/inference/chat/completions",
+                        headers=headers,
+                        json={
+                            "model": model_id,
+                            "temperature": temperature,
+                            "messages": [{"role": "user", "content": prompt}],
+                        },
+                    )
+                except httpx.HTTPError as exc:
+                    last_err = f"network_error:{exc.__class__.__name__}"
+                    continue
+
+                if resp.status_code in (401, 403):
+                    self._github_models_available = False
+                    raise RuntimeError(f"github_models_unavailable_http_{resp.status_code}")
+
+                content_type = resp.headers.get("content-type", "").lower()
+                if resp.status_code == 200 and "json" not in content_type:
+                    # Guard against non-JSON proxy/shim responses (e.g. text/plain "OK")
+                    self._github_models_available = False
+                    raise RuntimeError("github_models_unavailable_non_json")
+
+                if resp.status_code == 429:
+                    saw_rate_limit = True
+                    last_err = f"rate_limited:{model_id}"
+                    continue
+
+                if resp.status_code in (400, 404, 422):
+                    last_err = f"unsupported_model:{model_id}"
+                    continue
+
+                if resp.status_code != 200:
+                    last_err = f"http_{resp.status_code}:{model_id}"
+                    continue
+
+                try:
+                    data = resp.json()
+                except ValueError:
+                    self._github_models_available = False
+                    raise RuntimeError("github_models_unavailable_invalid_json")
+
+                if (
+                    isinstance(data, dict)
+                    and isinstance(data.get("choices"), list)
+                    and len(data["choices"]) > 0
+                    and isinstance(data["choices"][0], dict)
+                ):
+                    msg = data["choices"][0].get("message") or {}
+                    content = str(msg.get("content") or "")
+                    if content.strip():
+                        return content, model_id
+                last_err = f"empty_choices:{model_id}"
+
+        if saw_rate_limit:
+            self._github_models_available = False
+            raise RuntimeError("github_models_rate_limited")
+        raise RuntimeError(last_err)
+
     def _call_openrouter(self, prompt: str) -> str:
         if not self.openrouter_api_key:
             raise RuntimeError("OPENROUTER_API_KEY is not configured")
@@ -202,8 +290,8 @@ Finish with a single fenced ```json block matching:
             return str(data["choices"][0]["message"]["content"])
 
     def forecast(self, q: SanitizedQuestion) -> ForecastResult:
-        if not self.gemini_api_key and not self.openrouter_api_key:
-            raise RuntimeError("Configure GEMINI_API_KEY or OPENROUTER_API_KEY before running live forecasts")
+        if not self.gemini_api_key and not self.github_models_token and not self.openrouter_api_key:
+            raise RuntimeError("Configure GEMINI_API_KEY, GITHUB_TOKEN (models:read), or OPENROUTER_API_KEY before running live forecasts")
 
         # Step 0: Free live news & Wikipedia background retrieval ($0, 0 LLM tokens)
         free_web_notes = gather_free_research(q.title, q.resolution_criteria)
@@ -251,10 +339,33 @@ Finish with a single fenced ```json block matching:
         else:
             prompt = self._build_prompt(q, research_notes=research_notes)
 
+        # Cross-vendor 3rd brain via free GitHub Models (OpenAI GPT-4.1 / GPT-4o / DeepSeek R1)
+        if self.github_models_token and self._github_models_available:
+            role_3 = (
+                "Act as an independent NON-GOOGLE cross-vendor superforecaster and synthesis arbiter: "
+                "critically audit both historical base rates and the latest dated news headlines above, "
+                "watch for model-specific blind spots or framing bias, and produce a well-calibrated "
+                "independent probability estimate."
+            )
+            prompt_3 = self._build_prompt(q, research_notes=research_notes, role_instruction=role_3)
+            try:
+                out_3, gh_model_used = self._call_github_models(prompt_3, temperature=0.3)
+                parsed_outputs.append(_extract_json_block(out_3))
+                models_used.append(f"github_models:{gh_model_used}(cross-vendor)")
+                print(f"[OK] Cross-vendor 3rd brain ({gh_model_used}) succeeded.")
+            except Exception as exc:
+                print(f"[INFO] Cross-vendor GitHub Models pass skipped: {exc}")
+
         if self.openrouter_api_key:
-            out2 = self._call_openrouter(prompt)
-            parsed_outputs.append(_extract_json_block(out2))
-            models_used.append(f"openrouter:{self.openrouter_model}")
+            try:
+                out_or = self._call_openrouter(prompt)
+                parsed_outputs.append(_extract_json_block(out_or))
+                models_used.append(f"openrouter:{self.openrouter_model}")
+            except Exception as exc:
+                print(f"[INFO] OpenRouter 4th brain pass skipped: {exc.__class__.__name__}")
+
+        if not parsed_outputs:
+            raise RuntimeError("All configured forecasting model passes failed")
 
         if q.question_type == "binary":
             probs = [clamp_binary_prob(float(o["probability_yes"])) for o in parsed_outputs if "probability_yes" in o]

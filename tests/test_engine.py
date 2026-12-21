@@ -282,4 +282,37 @@ def test_should_skip_forecast_rolling_refresh() -> None:
     }) is False
 
 
+def test_github_models_non_json_guard(monkeypatch: pytest.MonkeyPatch) -> None:
+    import httpx
+    from metaculus_bot.forecaster import AutonomousForecaster
+
+    class _FakeResp:
+        status_code = 200
+        headers = {"content-type": "text/plain"}
+        text = "OK\r\n"
+
+        def json(self) -> dict:
+            raise ValueError("not json")
+
+    class _FakeClient:
+        def __init__(self, *args, **kwargs) -> None:
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args) -> None:
+            pass
+
+        def post(self, *args, **kwargs):
+            return _FakeResp()
+
+    monkeypatch.setattr(httpx, "Client", _FakeClient)
+    f = AutonomousForecaster(gemini_api_key="", openrouter_api_key="", github_models_token="dummy")
+    with pytest.raises(RuntimeError, match="non_json"):
+        f._call_github_models("test prompt")
+    assert f._github_models_available is False
+
+
+
 

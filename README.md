@@ -17,7 +17,8 @@ Autonomous forecasting bot for **Metaculus FutureEval / AI Forecasting Benchmark
 - **Token-Saver Deduplication & Resilience**:
   - Queries question detail payloads (0 LLM tokens) to skip already-forecasted posts accurately.
   - Polite request pacing with exponential backoff on HTTP `429`.
-  - Supports **Gemini** (`google-genai` SDK with Search Grounding when available, automatic zero-cost fallback on free-tier keys) and optional **OpenRouter** multi-model ensembling.
+  - Supports a **3-brain cross-vendor ensemble** at `$0.00`: **Gemini 3.5 Flash-Lite** (outside-view base-rate analyst) + **Gemini 3.1 Flash-Lite** (news catalyst & red-team critic) + **OpenAI GPT-4.1 / GPT-4o (or DeepSeek R1) via GitHub Models** (`permissions: models: read`), plus optional **OpenRouter** (`openrouter/free` or Claude/DeepSeek) 4th brain.
+  - Free live news & background retrieval via **Google News RSS + Wikipedia API** before every forecast.
 
 ### 2. Read-Only Bounty Scanner (`bounty_scanner/`)
 - Scans live public bounty sources (GitHub Search API + Opire API).
