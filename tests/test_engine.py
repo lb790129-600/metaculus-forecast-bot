@@ -282,17 +282,18 @@ def test_should_skip_forecast_rolling_refresh() -> None:
     }) is False
 
 
-def test_github_models_non_json_guard(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_cross_vendor_openai_compat_routing(monkeypatch: pytest.MonkeyPatch) -> None:
     import httpx
     from metaculus_bot.forecaster import AutonomousForecaster
 
+    called_urls: list[str] = []
+
     class _FakeResp:
-        status_code = 200
-        headers = {"content-type": "text/plain"}
-        text = "OK\r\n"
+        def raise_for_status(self) -> None:
+            pass
 
         def json(self) -> dict:
-            raise ValueError("not json")
+            return {"choices": [{"message": {"content": '{"probability_yes": 0.4, "rationale": "ok"}'}}]}
 
     class _FakeClient:
         def __init__(self, *args, **kwargs) -> None:
@@ -304,14 +305,17 @@ def test_github_models_non_json_guard(monkeypatch: pytest.MonkeyPatch) -> None:
         def __exit__(self, *args) -> None:
             pass
 
-        def post(self, *args, **kwargs):
+        def post(self, url, *args, **kwargs):
+            called_urls.append(str(url))
             return _FakeResp()
 
     monkeypatch.setattr(httpx, "Client", _FakeClient)
-    f = AutonomousForecaster(gemini_api_key="", openrouter_api_key="", github_models_token="dummy")
-    with pytest.raises(RuntimeError, match="non_json"):
-        f._call_github_models("test prompt")
-    assert f._github_models_available is False
+    f = AutonomousForecaster(gemini_api_key="", openrouter_api_key="or_dummy", groq_api_key="gq_dummy")
+    assert "probability_yes" in f._call_openrouter("test")
+    assert "probability_yes" in f._call_groq("test")
+    assert "openrouter.ai" in called_urls[0]
+    assert "api.groq.com" in called_urls[1]
+
 
 
 
