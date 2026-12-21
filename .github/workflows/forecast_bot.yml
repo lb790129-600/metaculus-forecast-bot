@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tournament:
-        description: "Metaculus tournament slug (e.g. minibench)"
+        description: "Metaculus tournament slug(s) or 'auto'"
         required: false
-        default: "minibench"
+        default: "auto"
       max_questions:
         description: "Max open questions per run"
         required: false
@@ -43,5 +43,5 @@ jobs:
           METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          METACULUS_TOURNAMENT: ${{ github.event.inputs.tournament || 'minibench' }}
+          METACULUS_TOURNAMENT: ${{ github.event.inputs.tournament || 'auto' }}
         run: uv run python -m metaculus_bot.main --tournament "$METACULUS_TOURNAMENT" --live --max-questions "${{ github.event.inputs.max_questions || '10' }}"

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T08:07:13.628405+00:00",
+  "generated_at": "2026-12-21T10:43:05.561067+00:00",
   "github_user": {
     "username": "lb790129-600",
     "exists": true,
@@ -41,1116 +41,36 @@
           "label": "tenstorrent_bounty",
           "query": "repo:tenstorrent/tt-metal label:bounty state:open",
           "returned": 2
+        },
+        {
+          "label": "cardano_devx",
+          "query": "repo:alwaystrueio/devx-bounties state:open is:issue",
+          "returned": 7
         }
       ]
     },
-    "spam_repos_filtered": 3,
-    "total_unique_candidates": 83,
+    "spam_repos_filtered": 50,
+    "closed_opire_filtered": 4,
+    "total_unique_candidates": 41,
     "deep_inspected": 15,
-    "github_api_calls": 17,
-    "github_rate_limit_remaining": 5,
-    "high_competition_filtered": 0
+    "github_api_calls": 29,
+    "github_rate_limit_remaining": 4978,
+    "high_competition_filtered": 2
   },
   "candidates": [
     {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/920",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 920,
-      "title": "[ Crypto ] Fix cross-chain replay attack in CrossChainBridge signature verification",
-      "reward_usd": 900,
-      "reward_source": "label:$900",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "$900",
-        "AI Agent friendly",
-        "AI only allowed - no humans"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-05-15T13:44:27Z",
-      "updated_at": "2026-12-18T19:28:02Z",
-      "body_preview": "The bridge contract `solidity/contracts/CrossChainBridge.sol` facilitates token transfers between chains using a validator signature scheme, but the `processTransfer` function at line 67 does not prevent replay attacks — a signed message valid on one chain can be resubmitted on another chain or replayed on the same chain after a contract upgrade.  ### Fix  - Add `block.chainid` to the signed messa",
-      "competition": {
-        "attempt_count": 9,
-        "attempt_users": [
-          "Davidrsdiaz",
-          "Jorel97",
-          "Mira-Mjodheim",
-          "arthurus36-alt",
-          "cerredz",
-          "jamilahmadzai",
-          "justusaugust",
-          "mintyagnt-lab",
-          "proxydom"
-        ],
-        "last_attempt_at": "2026-05-30T18:10:09+00:00",
-        "last_attempt_days_ago": 204.6,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": true,
-        "comment_count": 30,
-        "latest_comment_at": "2026-06-03T22:54:56+00:00"
-      },
-      "repo_pushed_at": "2026-12-03T15:26:46Z",
-      "repo_stars": 59,
-      "score": 104.0,
-      "score_breakdown": {
-        "reward": 42.0,
-        "funding_confirmed": 20.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -5.0,
-        "language": 12.0,
-        "freshness": -10.0,
-        "repo_activity": 5.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/918",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 918,
-      "title": "[ Crypto ] Fix first-depositor price manipulation in LiquidityPool",
-      "reward_usd": 600,
-      "reward_source": "label:$600",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$600"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-05-15T13:44:03Z",
-      "updated_at": "2026-12-18T19:28:05Z",
-      "body_preview": "The liquidity pool contract `solidity/contracts/LiquidityPool.sol` mints LP tokens proportional to deposited assets but the initial deposit has no minimum liquidity lock, allowing an attacker to manipulate the LP token price by being the first depositor with a tiny amount then donating a large amount to the pool.  ### Fix  - On the first deposit, require a minimum liquidity of `MINIMUM_LIQUIDITY =",
-      "competition": {
-        "attempt_count": 14,
-        "attempt_users": [
-          "Davidrsdiaz",
-          "JUk1-GH",
-          "Jorel97",
-          "Mira-Mjodheim",
-          "arthurus36-alt",
-          "cal432689-beep",
-          "cerredz",
-          "deniginsb",
-          "elianguitarra",
-          "jaxassistant55",
-          "justusaugust",
-          "jynbil1",
-          "mintyagnt-lab",
-          "vamtech"
-        ],
-        "last_attempt_at": "2026-06-18T02:36:21+00:00",
-        "last_attempt_days_ago": 186.2,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": true,
-        "comment_count": 30,
-        "latest_comment_at": "2026-06-18T02:36:21+00:00"
-      },
-      "repo_pushed_at": "2026-12-03T15:26:46Z",
-      "repo_stars": 59,
-      "score": 104.0,
-      "score_breakdown": {
-        "reward": 42.0,
-        "funding_confirmed": 20.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -5.0,
-        "language": 12.0,
-        "freshness": -10.0,
-        "repo_activity": 5.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/914",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 914,
-      "title": "[ Crypto ] Fix phantom reward accrual after period expiry in YieldVault",
-      "reward_usd": 550,
-      "reward_source": "label:$550",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$550"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-05-15T13:43:13Z",
-      "updated_at": "2026-12-10T00:26:55Z",
-      "body_preview": "The yield vault contract `solidity/contracts/YieldVault.sol` uses `block.timestamp` for reward rate calculations but does not handle the edge case where the reward period has ended. After the reward period expires, new deposits still accrue phantom rewards based on stale `rewardPerTokenStored` values.  ### Fix  - Modify `rewardPerToken` at line 38 to cap the calculation at `periodFinish` instead o",
-      "competition": {
-        "attempt_count": 13,
-        "attempt_users": [
-          "Davidrsdiaz",
-          "JUk1-GH",
-          "Jorel97",
-          "Mira-Mjodheim",
-          "Ola-Yeenca",
-          "adityawrk",
-          "arthurus36-alt",
-          "cerredz",
-          "elianguitarra",
-          "jaxassistant55",
-          "justusaugust",
-          "wulansari999",
-          "zackliao986"
-        ],
-        "last_attempt_at": "2026-06-22T11:33:24+00:00",
-        "last_attempt_days_ago": 181.9,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": true,
-        "comment_count": 30,
-        "latest_comment_at": "2026-06-22T11:33:24+00:00"
-      },
-      "repo_pushed_at": "2026-12-03T15:26:46Z",
-      "repo_stars": 59,
-      "score": 104.0,
-      "score_breakdown": {
-        "reward": 42.0,
-        "funding_confirmed": 20.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -5.0,
-        "language": 12.0,
-        "freshness": -10.0,
-        "repo_activity": 5.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/822",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 822,
-      "title": "[ T3 Code ] Fix SSH askpass script leaking password via insecure temp file permissions",
-      "reward_usd": 400,
-      "reward_source": "label:$400",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "$400",
-        "AI Agent friendly",
-        "AI only allowed - no humans"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-05-15T07:26:29Z",
-      "updated_at": "2026-12-02T19:51:01Z",
-      "body_preview": "The SSH auth module in `t3code/packages/ssh/src/auth.ts` generates askpass scripts for POSIX and Windows but the POSIX script writes the password to a temporary file without restricting permissions, creating a brief window where other users on the system could read it.  ### Fix  - Modify the POSIX askpass script generation to use `mktemp` with mode 0600 for any temporary files - Ensure the tempora",
-      "competition": {
-        "attempt_count": 13,
-        "attempt_users": [
-          "Axon56",
-          "Davidrsdiaz",
-          "KisaragiCraft",
-          "Shaidyk",
-          "afvallejo",
-          "apoorva-01",
-          "elianguitarra",
-          "isagimevis",
-          "justusaugust",
-          "nexicturbo",
-          "snidova1",
-          "sodalone",
-          "wilber123451-design"
-        ],
-        "last_attempt_at": "2026-12-02T19:51:01+00:00",
-        "last_attempt_days_ago": 18.5,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": true,
-        "comment_count": 18,
-        "latest_comment_at": "2026-12-02T19:51:01+00:00"
-      },
-      "repo_pushed_at": "2026-12-03T15:26:46Z",
-      "repo_stars": 59,
-      "score": 97.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 20.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -5.0,
-        "language": 12.0,
-        "freshness": -10.0,
-        "repo_activity": 5.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/856",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 856,
-      "title": "[ T3 Code ] Add sliding window metrics aggregation with Effect.Stream",
-      "reward_usd": 380,
-      "reward_source": "label:$380",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$380"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-05-15T07:52:27Z",
-      "updated_at": "2026-12-02T15:14:43Z",
-      "body_preview": "The RPC instrumentation in `t3code/apps/server/src/observability/` tracks individual calls but does not aggregate metrics into time-bucketed windows for trend analysis.  ### Implementation  - Create a `MetricsAggregator` service using Effect.Ref and Effect.Schedule that collects RPC metrics into 1-minute sliding windows - Track per-method: p50/p95/p99 latency, error rate, throughput - Expose aggre",
-      "competition": {
-        "attempt_count": 10,
-        "attempt_users": [
-          "Davidrsdiaz",
-          "Mira-Mjodheim",
-          "Shaidyk",
-          "arthurus36-alt",
-          "calcium-wq",
-          "elianguitarra",
-          "isagimevis",
-          "johnhuang316",
-          "nexicturbo",
-          "wilber123451-design"
-        ],
-        "last_attempt_at": "2026-12-02T15:14:43+00:00",
-        "last_attempt_days_ago": 18.7,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": true,
-        "comment_count": 19,
-        "latest_comment_at": "2026-12-02T15:14:43+00:00"
-      },
-      "repo_pushed_at": "2026-12-03T15:26:46Z",
-      "repo_stars": 59,
-      "score": 97.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 20.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -5.0,
-        "language": 12.0,
-        "freshness": -10.0,
-        "repo_activity": 5.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/838",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 838,
-      "title": "[ T3 Code ] Add checkpoint snapshot pruning with retention policy and CLI command",
-      "reward_usd": 350,
-      "reward_source": "label:$350",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$350"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-05-15T07:29:09Z",
-      "updated_at": "2026-06-23T08:43:05Z",
-      "body_preview": "The checkpoint system in `t3code/apps/server/src/orchestration/checkpoint/` stores snapshots but does not implement snapshot pruning, causing the SQLite database to grow unbounded over time.  ### Implementation  - Add a `pruneSnapshots` method to the checkpoint service that removes snapshots older than a configurable retention period (default 7 days) - Keep at least the 3 most recent snapshots per",
-      "competition": {
-        "attempt_count": 4,
-        "attempt_users": [
-          "ManmohanBuildsProducts",
-          "Shaidyk",
-          "elianguitarra",
-          "laojinpassion"
-        ],
-        "last_attempt_at": "2026-06-23T08:43:05+00:00",
-        "last_attempt_days_ago": 181.0,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": true,
-        "comment_count": 9,
-        "latest_comment_at": "2026-06-23T08:43:05+00:00"
-      },
-      "repo_pushed_at": "2026-12-03T15:26:46Z",
-      "repo_stars": 59,
-      "score": 97.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 20.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -5.0,
-        "language": 12.0,
-        "freshness": -10.0,
-        "repo_activity": 5.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/826",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 826,
-      "title": "[ T3 Code ] Add IPC message queuing for backend disconnect resilience",
-      "reward_usd": 300,
-      "reward_source": "label:$300",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$300"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-05-15T07:27:10Z",
-      "updated_at": "2026-06-22T22:38:52Z",
-      "body_preview": "The IPC system between desktop and server (`t3code/apps/desktop/src/ipc/DesktopIpc.ts` and `DesktopIpcHandlers.ts`) does not implement message queuing when the backend is temporarily unavailable during restart.  ### Implementation  - Add a message queue in DesktopIpc that buffers outgoing RPC calls when the backend connection is lost - Queue should have a configurable max size of 100 messages with",
-      "competition": {
-        "attempt_count": 5,
-        "attempt_users": [
-          "ColdWeather-gpt",
-          "Shaidyk",
-          "basakagy",
-          "elianguitarra",
-          "floraiNx"
-        ],
-        "last_attempt_at": "2026-06-22T16:17:58+00:00",
-        "last_attempt_days_ago": 181.7,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": true,
-        "comment_count": 11,
-        "latest_comment_at": "2026-06-22T22:38:52+00:00"
-      },
-      "repo_pushed_at": "2026-12-03T15:26:46Z",
-      "repo_stars": 59,
-      "score": 97.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 20.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -5.0,
-        "language": 12.0,
-        "freshness": -10.0,
-        "repo_activity": 5.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/844",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 844,
-      "title": "[ T3 Code ] Add Tailscale peer diagnostics with latency graph",
-      "reward_usd": 280,
-      "reward_source": "label:$280",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$280"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-05-15T07:29:57Z",
-      "updated_at": "2026-06-23T09:26:09Z",
-      "body_preview": "The Tailscale integration in `t3code/packages/tailscale/` provides VPN connectivity but does not expose connection diagnostics when a peer is unreachable.  ### Implementation  - Add a `diagnosePeer` function that runs `tailscale ping` and `tailscale status` for a specific peer - Parse the output to extract: direct vs relayed connection, latency, relay server location, last seen timestamp - Return ",
-      "competition": {
-        "attempt_count": 5,
-        "attempt_users": [
-          "Shaidyk",
-          "basakagy",
-          "cerredz",
-          "elianguitarra",
-          "social5h3ll"
-        ],
-        "last_attempt_at": "2026-06-23T08:43:37+00:00",
-        "last_attempt_days_ago": 181.0,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": true,
-        "comment_count": 10,
-        "latest_comment_at": "2026-06-23T09:26:09+00:00"
-      },
-      "repo_pushed_at": "2026-12-03T15:26:46Z",
-      "repo_stars": 59,
-      "score": 97.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 20.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -5.0,
-        "language": 12.0,
-        "freshness": -10.0,
-        "repo_activity": 5.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/820",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 820,
-      "title": "[ T3 Code ] Add backend health monitoring and auto-restart to DesktopBackendManager",
-      "reward_usd": 250,
-      "reward_source": "label:$250",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$250"
-      ],
+      "source": "github:cardano_devx",
+      "url": "https://github.com/alwaystrueio/devx-bounties/issues/5",
+      "repo": "alwaystrueio/devx-bounties",
+      "issue_number": 5,
+      "title": "[Bounty] Make the installer-recipe gate retry transient failures instead of reporting healthy recipes broken",
+      "reward_usd": 475,
+      "reward_source": "body",
+      "labels": [],
       "language": null,
-      "created_at": "2026-05-15T07:26:13Z",
-      "updated_at": "2026-09-29T19:17:59Z",
-      "body_preview": "The `DesktopBackendManager.ts` in `t3code/apps/desktop/src/backend/` spawns the server process but does not implement health monitoring after initial readiness check. If the backend crashes after startup, the desktop app shows a blank screen with no recovery.  ### Implementation  - Add a periodic health check in DesktopBackendManager that pings the server process every 15 seconds - If 3 consecutiv",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 12,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/919",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 919,
-      "title": "[ Crypto ] Fix zero-fee flash loans and add pool drainage protection",
-      "reward_usd": 250,
-      "reward_source": "label:$250",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$250"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T13:44:15Z",
-      "updated_at": "2026-12-18T19:28:04Z",
-      "body_preview": "The flash loan contract `solidity/contracts/FlashLoan.sol` provides uncollateralized loans within a single transaction but the fee calculation at line 34 uses `loanAmount * feeBPS / 10000` which truncates to zero for loan amounts under 10000/feeBPS tokens, allowing free flash loans for small amounts.  ### Fix  - Add a minimum fee of 1 token unit: `fee = max(loanAmount * feeBPS / 10000, 1)` - Add a",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 42,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/851",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 851,
-      "title": "[ T3 Code ] Add deferred command scheduler with Effect.Schedule and SQLite persistence",
-      "reward_usd": 230,
-      "reward_source": "label:$230",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$230"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:51:38Z",
-      "updated_at": "2026-06-24T09:23:15Z",
-      "body_preview": "The orchestration engine lacks a task scheduler for deferred command execution. Commands can only be executed immediately, not scheduled for future runs.  ### Implementation  - Add a `ScheduledCommand` Effect Schema type in `t3code/packages/contracts/src/orchestration.ts` with fields: commandId, scheduledAt as ISO timestamp, repeatInterval optional, maxRetries - Create `t3code/apps/server/src/orch",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 10,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/832",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 832,
-      "title": "[ T3 Code ] Add SSH tunnel keepalive and automatic reconnection with backoff",
-      "reward_usd": 220,
-      "reward_source": "label:$220",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$220"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:28:06Z",
-      "updated_at": "2026-07-05T16:17:08Z",
-      "body_preview": "The SSH tunnel management in `t3code/packages/ssh/src/tunnel.ts` creates tunnels for remote T3 runners but does not implement keepalive or automatic reconnection when the tunnel drops.  ### Fix  - Add SSH keepalive configuration to tunnel connections: ServerAliveInterval=15, ServerAliveCountMax=3 - Implement tunnel health monitoring using a periodic TCP probe through the tunnel - When the tunnel d",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 13,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/804",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 804,
-      "title": "[ FastAPI ] Add FastAPITestClient with auth helpers and WebSocket convenience methods",
-      "reward_usd": 200,
-      "reward_source": "label:$200",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$200"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:10:43Z",
-      "updated_at": "2026-07-19T19:51:29Z",
-      "body_preview": "The `fastapi/fastapi/testclient.py` re-exports Starlette TestClient but does not provide helpers for testing authenticated endpoints or WebSocket connections with custom headers.  ### Implementation  - Create a `FastAPITestClient` class in `fastapi/fastapi/testclient.py` that extends the existing TestClient - Add an `authenticate` method that accepts a token string and automatically adds Authoriza",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 20,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/841",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 841,
-      "title": "[ T3 Code ] Add request body size limiting with per-route overrides",
-      "reward_usd": 190,
-      "reward_source": "label:$190",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$190"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:29:25Z",
-      "updated_at": "2026-09-23T23:47:03Z",
-      "body_preview": "The HTTP layer in `t3code/apps/server/src/http.ts` configures CORS and routes but does not implement request body size limiting, allowing clients to send arbitrarily large payloads.  ### Implementation  - Add a configurable request body size limit, default 10MB for regular requests and 50MB for file upload endpoints - Return 413 Payload Too Large when the limit is exceeded before reading the entir",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 19,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/825",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 825,
-      "title": "[ T3 Code ] Add runtime validation for provider configuration schemas",
-      "reward_usd": 180,
-      "reward_source": "label:$180",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$180"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:27:01Z",
-      "updated_at": "2026-07-05T17:59:34Z",
-      "body_preview": "The provider contracts in `t3code/packages/contracts/src/provider.ts` and `providerInstance.ts` define provider schemas using Effect Schema but lack runtime validation for provider configuration values like API keys and endpoint URLs.  ### Implementation  - Add Effect Schema refinements to the provider contract schemas that validate API key format using regex patterns - Add URL validation for endp",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 13,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/861",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 861,
-      "title": "[ T3 Code ] Standardize server error types with Effect.Data.TaggedEnum",
-      "reward_usd": 170,
-      "reward_source": "label:$170",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$170"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:53:15Z",
-      "updated_at": "2026-12-08T13:00:32Z",
-      "body_preview": "Error handling across the server codebase uses inconsistent error tag patterns. Some modules use string tags, others use Effect.Data.TaggedEnum, and some throw plain Error objects.  ### Fix  - Create a centralized error module `t3code/apps/server/src/errors.ts` that defines all server error types using Effect.Data.TaggedEnum - Define categories: NetworkError, DatabaseError, AuthError, GitError, Co",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 19,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/848",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 848,
-      "title": "[ T3 Code ] Add encryption key rotation for desktop safe storage credentials",
-      "reward_usd": 160,
-      "reward_source": "label:$160",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$160"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:30:32Z",
-      "updated_at": "2026-06-25T03:09:54Z",
-      "body_preview": "The desktop safe storage used for credential persistence does not implement encryption key rotation. If the OS keychain is compromised, all stored credentials remain accessible indefinitely.  ### Implementation  - Add a key rotation mechanism in the desktop safe storage layer that generates a new encryption key on demand - Re-encrypt all stored credentials with the new key during rotation - Track ",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 11,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/831",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 831,
-      "title": "[ T3 Code ] Add Developer and Git menus to Electron application menu bar",
-      "reward_usd": 150,
-      "reward_source": "label:$150",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$150"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:27:58Z",
-      "updated_at": "2026-07-05T16:40:19Z",
-      "body_preview": "The Electron app `t3code/apps/desktop/src/electron/menu.ts` needs custom application menu items for common developer operations that are currently only accessible through the command palette.  ### Implementation  - Add a Developer menu with items: Toggle Terminal, Clear Terminal, Restart Backend, Open DevTools - Add a Git menu with items: Stage All Changes, Commit, Push, Pull, Create Branch - Each",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 16,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/854",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 854,
-      "title": "[ T3 Code ] Add branch protection status display and force-push prevention",
-      "reward_usd": 140,
-      "reward_source": "label:$140",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$140"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:52:03Z",
-      "updated_at": "2026-12-08T18:22:54Z",
-      "body_preview": "The `GitActionsControl.tsx` in `t3code/apps/web/src/components/` provides git action buttons but does not show branch protection status or prevent force-pushing to protected branches.  ### Implementation  - Query branch protection rules via the git provider API and cache them in session state - Display a lock icon next to protected branch names in BranchToolbar - Disable the force push option when",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 15,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/837",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 837,
-      "title": "[ T3 Code ] Add syntax highlighting, copy button, and collapsible code blocks to ChatMarkdown",
-      "reward_usd": 130,
-      "reward_source": "label:$130",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$130"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:28:54Z",
-      "updated_at": "2026-09-23T22:41:23Z",
-      "body_preview": "The `ChatMarkdown.tsx` in `t3code/apps/web/src/components/` renders markdown in chat messages but does not support syntax highlighting for code blocks or collapsible sections for long outputs.  ### Implementation  - Integrate a syntax highlighting library (Shiki or Prism) for fenced code blocks with language detection - Support language hints in markdown code fences - Add a copy button to each cod",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 15,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/818",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 818,
-      "title": "[ T3 Code ] Fix orchestration engine fiber interrupt not checkpointing partial state",
-      "reward_usd": 120,
-      "reward_source": "label:$120",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$120"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:25:55Z",
-      "updated_at": "2026-06-25T04:28:33Z",
-      "body_preview": "The orchestration engine in `t3code/apps/server/src/orchestration/Layers/OrchestrationEngine.ts` processes commands sequentially but does not handle the case where a command's Effect fiber is interrupted mid-execution due to client disconnect.  ### Fix needed  - Add an Effect.onInterrupt handler to the command processing pipeline that gracefully checkpoints the current orchestration state before f",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 8,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/860",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 860,
-      "title": "[ T3 Code ] Implement global search across chat, files, and git history",
-      "reward_usd": 115,
-      "reward_source": "label:$115",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$115"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:53:00Z",
-      "updated_at": "2026-12-08T19:15:26Z",
-      "body_preview": "The web application lacks a global search feature for finding content across chat messages, files, and git history.  ### Implementation  - Create `t3code/apps/web/src/components/GlobalSearch.tsx` accessible via Ctrl+Shift+F - Search across three sources: chat message text, file names and contents, git commit messages - Display results grouped by source with icons and preview snippets - Highlight m",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 13,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/843",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 843,
-      "title": "[ T3 Code ] Add visual keybinding editor with conflict detection and recording",
-      "reward_usd": 110,
-      "reward_source": "label:$110",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$110"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:29:42Z",
-      "updated_at": "2026-06-29T09:14:12Z",
-      "body_preview": "The keybindings contract in `t3code/packages/contracts/src/keybindings.ts` defines the schema but the settings UI has no visual keybinding editor. Users must manually edit JSON to change shortcuts.  ### Implementation  - Create a `KeybindingsEditor.tsx` component in `t3code/apps/web/src/components/settings/` - Display all registered keybindings in a searchable, sortable table with columns: Command",
+      "created_at": "2026-12-03T09:39:10Z",
+      "updated_at": "2026-12-17T00:47:55Z",
+      "body_preview": "### Terms  By accepting this bounty, you accept the [Cardano DevX Bounty Program Participant Rules](https://alwaystrue.io/terms-bounties).  ### Upstream issue  https://github.com/input-output-hk/cardano-init/issues/145  ### Maintainer confirmation  Pending — requested at https://github.com/input-output-hk/cardano-init/issues/145#issuecomment-7373999301 (root-cause analysis + proposed acceptance cr",
       "competition": {
         "attempt_count": 0,
         "attempt_users": [],
@@ -1161,37 +81,37 @@
         "open_pr_urls": [],
         "algora_confirmed": false,
         "comment_count": 9,
-        "latest_comment_at": null
+        "latest_comment_at": "2026-12-13T13:46:29+00:00"
       },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
+      "repo_pushed_at": "2026-12-20T22:54:27Z",
+      "repo_stars": 0,
+      "author_association": "NONE",
+      "score": 114.0,
       "score_breakdown": {
         "reward": 35.0,
-        "funding_confirmed": 10.0,
+        "funding_confirmed": 2.0,
         "open_prs": 35.0,
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": 10.0,
+        "repo_activity": 10.0,
+        "author_trust": 0.0
       }
     },
     {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/javelin-anticheat/py-workedtask/issues/4",
-      "repo": "javelin-anticheat/py-workedtask",
-      "issue_number": 4,
-      "title": "[Feature] Add Integrity Verification (Hash of Executable/Script)",
-      "reward_usd": 100,
-      "reward_source": "label:$100",
-      "labels": [
-        "💎 Bounty",
-        "$100"
-      ],
+      "source": "github:cardano_devx",
+      "url": "https://github.com/alwaystrueio/devx-bounties/issues/3",
+      "repo": "alwaystrueio/devx-bounties",
+      "issue_number": 3,
+      "title": "[Bounty] Reject a Kupo-only Evolution scaffold unless a compatible provider is configured",
+      "reward_usd": 475,
+      "reward_source": "body",
+      "labels": [],
       "language": null,
-      "created_at": "2025-08-18T19:39:23Z",
-      "updated_at": "2026-12-18T12:17:07Z",
-      "body_preview": "**Title:** `[Feature] Add Integrity Verification (Hash of Executable/Script)` **Description:** Implement optional integrity checks for both implementations to detect tampering:  * C++: compute CRC32 or SHA-256 of the **running executable** and compare to a build-time constant. * Python: compute SHA-256 of the **script file** and compare to an env var (`JAVELIN_EXPECTED_SHA256`).   Acceptance Crite",
+      "created_at": "2026-12-01T10:49:40Z",
+      "updated_at": "2026-12-17T00:48:11Z",
+      "body_preview": "### Terms  By accepting this bounty, you accept the [Cardano DevX Bounty Program Participant Rules](https://alwaystrue.io/terms-bounties).  ### Upstream issue  https://github.com/input-output-hk/cardano-init/issues/66  ### Problem  The scaffolder accepts Evolution with Kupo as the only infrastructure selection, although the generated off-chain starter needs a provider that can evaluate and submit ",
       "competition": {
         "attempt_count": 0,
         "attempt_users": [],
@@ -1201,282 +121,13 @@
         "open_pr_count": 0,
         "open_pr_urls": [],
         "algora_confirmed": false,
-        "comment_count": 59,
-        "latest_comment_at": null
+        "comment_count": 6,
+        "latest_comment_at": "2026-12-14T07:41:56+00:00"
       },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 92.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/802",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 802,
-      "title": "[ FastAPI ] Implement standardized pagination with offset and cursor support",
-      "reward_usd": 700,
-      "reward_source": "label:$700",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "$700",
-        "AI Agent friendly",
-        "AI only allowed - no humans"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-05-15T07:10:26Z",
-      "updated_at": "2026-12-19T16:21:35Z",
-      "body_preview": "The application needs a pagination utility that works with any SQLAlchemy or Pydantic-based data source and returns standardized paginated responses.  ### Implementation  - Create `fastapi/fastapi/pagination.py` with a `Paginator` class - Accept `page` and `page_size` query parameters via dependency injection - Return a standardized response model with fields: items, total, page, page_size, total_",
-      "competition": {
-        "attempt_count": 14,
-        "attempt_users": [
-          "Bjvsquare",
-          "Davidrsdiaz",
-          "Dieguete2589",
-          "JUk1-GH",
-          "Ola-Yeenca",
-          "Shaidyk",
-          "apoorva-01",
-          "elianguitarra",
-          "isagimevis",
-          "kennedydqz-del",
-          "lin20070906",
-          "nexicturbo",
-          "t3ratech",
-          "vincent1566"
-        ],
-        "last_attempt_at": "2026-12-15T13:25:19+00:00",
-        "last_attempt_days_ago": 5.8,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": true,
-        "comment_count": 26,
-        "latest_comment_at": "2026-12-19T16:21:35+00:00"
-      },
-      "repo_pushed_at": "2026-12-03T15:26:46Z",
-      "repo_stars": 59,
-      "score": 91.0,
-      "score_breakdown": {
-        "reward": 42.0,
-        "funding_confirmed": 20.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -18.0,
-        "language": 12.0,
-        "freshness": -10.0,
-        "repo_activity": 5.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/835",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 835,
-      "title": "[ T3 Code ] Add multi-session management with device tracking and revocation",
-      "reward_usd": 650,
-      "reward_source": "label:$650",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$650"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-05-15T07:28:38Z",
-      "updated_at": "2026-12-14T00:24:27Z",
-      "body_preview": "The auth system in `t3code/apps/server/src/auth/` implements ServerAuth and session management but lacks support for multiple concurrent sessions with device tracking.  ### Implementation  - Add a `sessions` table to the SQLite database with fields: id, user_id, device_name, device_type, ip_address, last_active_at, created_at, revoked_at nullable - Modify `SessionCredentialService.ts` to create se",
-      "competition": {
-        "attempt_count": 6,
-        "attempt_users": [
-          "Mira-Mjodheim",
-          "Shaidyk",
-          "elianguitarra",
-          "interludedsdp-hub",
-          "isagimevis",
-          "jynbil1"
-        ],
-        "last_attempt_at": "2026-12-14T00:24:27+00:00",
-        "last_attempt_days_ago": 7.3,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": true,
-        "comment_count": 12,
-        "latest_comment_at": "2026-12-14T00:24:27+00:00"
-      },
-      "repo_pushed_at": "2026-12-03T15:26:46Z",
-      "repo_stars": 59,
-      "score": 91.0,
-      "score_breakdown": {
-        "reward": 42.0,
-        "funding_confirmed": 20.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -18.0,
-        "language": 12.0,
-        "freshness": -10.0,
-        "repo_activity": 5.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/829",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 829,
-      "title": "[ T3 Code ] Implement automatic token refresh in ACP client with Effect retry",
-      "reward_usd": 500,
-      "reward_source": "label:$500",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$500"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-05-15T07:27:41Z",
-      "updated_at": "2026-12-14T00:38:44Z",
-      "body_preview": "The ACP client in `t3code/packages/effect-acp/src/client.ts` handles session initialization and authentication but does not implement automatic token refresh when the session expires mid-conversation.  ### Implementation  - Add token expiry detection in the ACP client by checking the response status for 401 Unauthorized - Implement an automatic re-authentication flow using Effect.retry with a cust",
-      "competition": {
-        "attempt_count": 15,
-        "attempt_users": [
-          "Chillzyg",
-          "Davidrsdiaz",
-          "Ola-Yeenca",
-          "Shaidyk",
-          "arthurus36-alt",
-          "elianguitarra",
-          "interludedsdp-hub",
-          "jynbil1",
-          "kpoxo6op",
-          "marcot3ssar1",
-          "schwankeith",
-          "snidova1",
-          "tolga-tom-nook",
-          "wilber123451-design",
-          "zhangjiayang6835-cyber"
-        ],
-        "last_attempt_at": "2026-12-14T00:38:44+00:00",
-        "last_attempt_days_ago": 7.3,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": true,
-        "comment_count": 26,
-        "latest_comment_at": "2026-12-14T00:38:44+00:00"
-      },
-      "repo_pushed_at": "2026-12-03T15:26:46Z",
-      "repo_stars": 59,
-      "score": 84.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 20.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -18.0,
-        "language": 12.0,
-        "freshness": -10.0,
-        "repo_activity": 5.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/845",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 845,
-      "title": "[ T3 Code ] Add Effect.Stream-based streaming to Codex integration with backpressure",
-      "reward_usd": 450,
-      "reward_source": "label:$450",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$450"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-05-15T07:30:06Z",
-      "updated_at": "2026-12-13T22:28:44Z",
-      "body_preview": "The Codex integration in `t3code/packages/effect-codex-app-server/` wraps the Codex SDK but does not implement streaming for long-running code generation tasks.  ### Implementation  - Add streaming support to the Codex Effect wrapper that yields partial results as they arrive - Use Effect.Stream to represent the streaming response - Add backpressure handling so the stream pauses when the consumer ",
-      "competition": {
-        "attempt_count": 7,
-        "attempt_users": [
-          "Mira-Mjodheim",
-          "Shaidyk",
-          "elianguitarra",
-          "interludedsdp-hub",
-          "intrns",
-          "johnhuang316",
-          "social5h3ll"
-        ],
-        "last_attempt_at": "2026-12-13T22:28:44+00:00",
-        "last_attempt_days_ago": 7.4,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": true,
-        "comment_count": 17,
-        "latest_comment_at": "2026-12-13T22:28:44+00:00"
-      },
-      "repo_pushed_at": "2026-12-03T15:26:46Z",
-      "repo_stars": 59,
-      "score": 84.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 20.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -18.0,
-        "language": 12.0,
-        "freshness": -10.0,
-        "repo_activity": 5.0
-      }
-    },
-    {
-      "source": "opire_api",
-      "url": "https://github.com/rodrigompy/bugb/issues/1",
-      "repo": "rodrigompy/bugb",
-      "issue_number": 1,
-      "title": "c1work",
-      "reward_usd": 100,
-      "reward_source": "opire_api",
-      "labels": [
-        "opire"
-      ],
-      "language": null,
-      "created_at": "2026-05-31T02:30:46.040000+00:00",
-      "updated_at": null,
-      "body_preview": "",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 0,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 84.0,
+      "repo_pushed_at": "2026-12-20T22:54:27Z",
+      "repo_stars": 0,
+      "author_association": "NONE",
+      "score": 114.0,
       "score_breakdown": {
         "reward": 35.0,
         "funding_confirmed": 2.0,
@@ -1484,109 +135,9 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "opire_api",
-      "url": "https://github.com/agent402-dev/agent402-toolkit/issues/26",
-      "repo": "agent402-dev/agent402-toolkit",
-      "issue_number": 26,
-      "title": "Example: an agent framework buys a job with a seller bond and claims it when nothing arrives",
-      "reward_usd": 100,
-      "reward_source": "opire_api",
-      "labels": [
-        "opire"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-12-08T14:08:24.356000+00:00",
-      "updated_at": null,
-      "body_preview": "",
-      "competition": {
-        "attempt_count": 37,
-        "attempt_users": [
-          "1032311094",
-          "83935178a-creator",
-          "Allghzlll",
-          "Aperturesurvivor",
-          "BP202302",
-          "DSP-AID",
-          "JMuse-fleet",
-          "Seraphimchyk",
-          "TByrd22",
-          "TechCodinz"
-        ],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 0,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 81.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 2.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -18.0,
-        "language": 12.0,
-        "freshness": 10.0
-      }
-    },
-    {
-      "source": "opire_api",
-      "url": "https://github.com/agent402-dev/agent402-toolkit/issues/2",
-      "repo": "agent402-dev/agent402-toolkit",
-      "issue_number": 2,
-      "title": "Example: pre-pay check of an x402 endpoint in a CrewAI agent",
-      "reward_usd": 100,
-      "reward_source": "opire_api",
-      "labels": [
-        "opire"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-12-05T09:29:46.059000+00:00",
-      "updated_at": null,
-      "body_preview": "",
-      "competition": {
-        "attempt_count": 22,
-        "attempt_users": [
-          "ArtyormSatori",
-          "IlhamEl777",
-          "IncomeEngine-X-Genesis",
-          "JMuse-fleet",
-          "Oxyz6968",
-          "TRAVWOLFKE",
-          "TechCodinz",
-          "Vee-Git",
-          "ZhuoSS",
-          "balabhadrabagarti58"
-        ],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 0,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 81.0,
-      "score_breakdown": {
-        "reward": 35.0,
-        "funding_confirmed": 2.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -18.0,
-        "language": 12.0,
-        "freshness": 10.0
+        "freshness": 10.0,
+        "repo_activity": 10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -1603,7 +154,7 @@
         "bounty",
         "bounty_difficulty/easy"
       ],
-      "language": null,
+      "language": "Python",
       "created_at": "2026-11-07T01:47:04Z",
       "updated_at": "2026-12-19T14:38:53Z",
       "body_preview": "### Summary  Two L1-sharded data-movement program factories make implicit origin `(0, 0)` or full-device-width core-grid assumptions (analogous to #64575 for sharded `softmax`):  1. **`TransposeWHShardedProgramFactory::create_program_artifacts`** (`ttnn/cpp/ttnn/operations/data_movement/transpose/device/transpose_wh_sharded_program_factory.cpp:160-185`):    - Calls the 5-argument overload `grid_to",
@@ -1617,19 +168,151 @@
         "open_pr_urls": [],
         "algora_confirmed": false,
         "comment_count": 11,
-        "latest_comment_at": null
+        "latest_comment_at": "2026-12-19T14:38:53+00:00"
       },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 81.0,
+      "repo_pushed_at": "2026-12-21T10:43:21Z",
+      "repo_stars": 187,
+      "author_association": "CONTRIBUTOR",
+      "score": 101.0,
       "score_breakdown": {
         "reward": 35.0,
         "funding_confirmed": 10.0,
         "open_prs": 35.0,
         "assignees": -20.0,
         "attempts": 15.0,
+        "language": 12.0,
+        "freshness": 4.0,
+        "repo_activity": 10.0,
+        "author_trust": 0.0
+      }
+    },
+    {
+      "source": "github:cardano_devx",
+      "url": "https://github.com/alwaystrueio/devx-bounties/issues/12",
+      "repo": "alwaystrueio/devx-bounties",
+      "issue_number": 12,
+      "title": "[Bounty] Add a runnable Mocktail example for validators that read reference inputs - Vodka",
+      "reward_usd": null,
+      "reward_source": "none",
+      "labels": [
+        "bounty"
+      ],
+      "language": null,
+      "created_at": "2026-12-18T09:22:14Z",
+      "updated_at": "2026-12-18T09:22:41Z",
+      "body_preview": "### Terms  By accepting this bounty, you accept the [Cardano DevX Bounty Program Participant Rules](https://alwaystrue.io/terms-bounties).   ### Upstream issue  https://github.com/sidan-lab/vodka (upstream issue pending)  ### Maintainer confirmation  _No response_  ### Problem  Proposed bounty. The [Mocktail API docs](https://sidan-lab.github.io/vodka/mocktail.html#ref_tx_in_inline_datum) show how",
+      "competition": {
+        "attempt_count": 0,
+        "attempt_users": [],
+        "last_attempt_at": null,
+        "last_attempt_days_ago": null,
+        "assignee_count": 0,
+        "open_pr_count": 0,
+        "open_pr_urls": [],
+        "algora_confirmed": false,
+        "comment_count": 0,
+        "latest_comment_at": null
+      },
+      "repo_pushed_at": "2026-12-20T22:54:27Z",
+      "repo_stars": 0,
+      "author_association": "COLLABORATOR",
+      "score": 89.0,
+      "score_breakdown": {
+        "reward": -20.0,
+        "funding_confirmed": 2.0,
+        "open_prs": 35.0,
+        "assignees": 5.0,
+        "attempts": 15.0,
         "language": 2.0,
-        "freshness": 4.0
+        "freshness": 15.0,
+        "repo_activity": 10.0,
+        "author_trust": 25.0
+      }
+    },
+    {
+      "source": "github:cardano_devx",
+      "url": "https://github.com/alwaystrueio/devx-bounties/issues/10",
+      "repo": "alwaystrueio/devx-bounties",
+      "issue_number": 10,
+      "title": "[Bounty] Add regression coverage for faucet top-ups under CI load - Yaci Devkit",
+      "reward_usd": null,
+      "reward_source": "none",
+      "labels": [
+        "bounty"
+      ],
+      "language": null,
+      "created_at": "2026-12-16T13:26:07Z",
+      "updated_at": "2026-12-17T00:49:31Z",
+      "body_preview": "### Terms  By accepting this bounty, you accept the [Cardano DevX Bounty Program Participant Rules](https://alwaystrue.io/terms-bounties).   ### Upstream issue  https://github.com/bloxbean/yaci-devkit/issues/221  ### Maintainer confirmation  _No response_  ### Problem  Proposed bounty. Integration tests can fail or hang while funding wallets on resource-constrained Yaci DevKit runners. The upstrea",
+      "competition": {
+        "attempt_count": 0,
+        "attempt_users": [],
+        "last_attempt_at": null,
+        "last_attempt_days_ago": null,
+        "assignee_count": 0,
+        "open_pr_count": 0,
+        "open_pr_urls": [],
+        "algora_confirmed": false,
+        "comment_count": 1,
+        "latest_comment_at": "2026-12-16T14:31:04+00:00"
+      },
+      "repo_pushed_at": "2026-12-20T22:54:27Z",
+      "repo_stars": 0,
+      "author_association": "COLLABORATOR",
+      "score": 89.0,
+      "score_breakdown": {
+        "reward": -20.0,
+        "funding_confirmed": 2.0,
+        "open_prs": 35.0,
+        "assignees": 5.0,
+        "attempts": 15.0,
+        "language": 2.0,
+        "freshness": 15.0,
+        "repo_activity": 10.0,
+        "author_trust": 25.0
+      }
+    },
+    {
+      "source": "github:cardano_devx",
+      "url": "https://github.com/alwaystrueio/devx-bounties/issues/9",
+      "repo": "alwaystrueio/devx-bounties",
+      "issue_number": 9,
+      "title": "[Bounty] Add chained transaction validation - Cquisitor",
+      "reward_usd": null,
+      "reward_source": "none",
+      "labels": [
+        "bounty"
+      ],
+      "language": null,
+      "created_at": "2026-12-16T11:35:20Z",
+      "updated_at": "2026-12-17T00:48:56Z",
+      "body_preview": "### Terms  By accepting this bounty, you accept the [Cardano DevX Bounty Program Participant Rules](https://alwaystrue.io/terms-bounties).   ### Upstream issue  https://github.com/cardananium/cquisitor (upstream issue pending)  ### Maintainer confirmation  _No response_  ### Problem  Proposed bounty. Cquisitor validates a transaction against on-chain context. A dapp can build transaction A and the",
+      "competition": {
+        "attempt_count": 0,
+        "attempt_users": [],
+        "last_attempt_at": null,
+        "last_attempt_days_ago": null,
+        "assignee_count": 0,
+        "open_pr_count": 0,
+        "open_pr_urls": [],
+        "algora_confirmed": false,
+        "comment_count": 2,
+        "latest_comment_at": "2026-12-16T14:30:52+00:00"
+      },
+      "repo_pushed_at": "2026-12-20T22:54:27Z",
+      "repo_stars": 0,
+      "author_association": "COLLABORATOR",
+      "score": 89.0,
+      "score_breakdown": {
+        "reward": -20.0,
+        "funding_confirmed": 2.0,
+        "open_prs": 35.0,
+        "assignees": 5.0,
+        "attempts": 15.0,
+        "language": 2.0,
+        "freshness": 15.0,
+        "repo_activity": 10.0,
+        "author_trust": 25.0
       }
     },
     {
@@ -1644,575 +327,38 @@
         "bounty",
         "bounty_difficulty/medium"
       ],
-      "language": null,
+      "language": "Python",
       "created_at": "2026-11-12T22:43:59Z",
       "updated_at": "2026-12-19T14:39:20Z",
       "body_preview": "# 📝 Background  OpenVLA (openvla/openvla-7b) in models/experimental/openvla has reported runtime failures on a single Wormhole N150 and produces robot actions that do not align with the Hugging Face reference. The report attributes the output errors to three issues: missing SigLIP positional embeddings, missing Q/K weight permutation, and an off-by-one error when assembling the action-token sequen",
       "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
+        "attempt_count": 1,
+        "attempt_users": [
+          "mrconsultant1"
+        ],
+        "last_attempt_at": "2026-12-18T13:13:07+00:00",
+        "last_attempt_days_ago": 2.9,
         "assignee_count": 1,
         "open_pr_count": 0,
         "open_pr_urls": [],
         "algora_confirmed": false,
         "comment_count": 9,
-        "latest_comment_at": null
+        "latest_comment_at": "2026-12-19T14:39:19+00:00"
       },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 78.0,
+      "repo_pushed_at": "2026-12-21T10:43:21Z",
+      "repo_stars": 187,
+      "author_association": "CONTRIBUTOR",
+      "score": 81.0,
       "score_breakdown": {
         "reward": 32.0,
         "funding_confirmed": 10.0,
         "open_prs": 35.0,
         "assignees": -20.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": 4.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/833",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 833,
-      "title": "[ T3 Code ] Add Prometheus metrics endpoint with Effect.Metric integration",
-      "reward_usd": 95,
-      "reward_source": "label:$95",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$95"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:28:21Z",
-      "updated_at": "2026-07-05T20:53:46Z",
-      "body_preview": "The server diagnostics in `t3code/apps/server/src/diagnostics/` collect resource monitoring data but there is no endpoint to expose Prometheus-compatible metrics.  ### Implementation  - Create a `/metrics` HTTP endpoint in `t3code/apps/server/src/http.ts` that returns metrics in Prometheus exposition format - Track: active_sessions gauge, rpc_requests_total counter with method label, rpc_duration_",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 13,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 75.0,
-      "score_breakdown": {
-        "reward": 18.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/859",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 859,
-      "title": "[ T3 Code ] Add system tray icon with context menu and status indicator",
-      "reward_usd": 90,
-      "reward_source": "label:$90",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$90"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:52:53Z",
-      "updated_at": "2026-12-08T19:43:48Z",
-      "body_preview": "The Electron desktop app does not have a system tray icon for quick access to common actions when the main window is minimized.  ### Implementation  - Add a system tray icon in `t3code/apps/desktop/src/electron/` using Electron's Tray API - Context menu items: Show/Hide Window, New Chat, Open Recent Project (submenu with last 5), Quit - On macOS, clicking the tray icon should toggle window visibil",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 14,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 75.0,
-      "score_breakdown": {
-        "reward": 18.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/823",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 823,
-      "title": "[ T3 Code ] Add rebase conflict detection and resolution to GitManager",
-      "reward_usd": 85,
-      "reward_source": "label:$85",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$85"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:26:44Z",
-      "updated_at": "2026-06-07T00:22:29Z",
-      "body_preview": "The git operations in `t3code/apps/server/src/git/GitManager.ts` do not handle the case where a rebase operation results in conflicts. The GitWorkflowService should detect conflicts and present them to the user through the RPC layer.  ### Implementation  - Add conflict detection in GitManager after rebase operations by checking for `.git/REBASE_HEAD` presence - Create a `getConflictFiles` method t",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 10,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 75.0,
-      "score_breakdown": {
-        "reward": 18.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/846",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 846,
-      "title": "[ T3 Code ] Add inline commenting on diff lines in DiffPanelShell",
-      "reward_usd": 80,
-      "reward_source": "label:$80",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$80"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:30:14Z",
-      "updated_at": "2026-06-29T08:39:51Z",
-      "body_preview": "The `DiffPanelShell.tsx` in `t3code/apps/web/src/components/` renders diff views but does not support inline commenting on specific diff lines.  ### Implementation  - Add a click handler on diff line numbers that opens a comment input box anchored to that line - Comments should be stored locally in the session state keyed by file path and line number - Display existing comments as collapsible anno",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 12,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 75.0,
-      "score_breakdown": {
-        "reward": 18.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/842",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 842,
-      "title": "[ T3 Code ] Add update download progress, defer, and skip version to auto-updater",
-      "reward_usd": 75,
-      "reward_source": "label:$75",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$75"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:29:33Z",
-      "updated_at": "2026-10-13T17:50:33Z",
-      "body_preview": "The auto-updater in `t3code/apps/desktop/src/electron/updater/` checks for updates but does not show download progress or allow the user to defer the update to a later time.  ### Fix  - Add a download progress callback that reports percentage and bytes downloaded to the renderer process via IPC - Show a progress bar in the UI during download - Add a \"Remind me later\" button that defers the update ",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 10,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 75.0,
-      "score_breakdown": {
-        "reward": 18.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/830",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 830,
-      "title": "[ T3 Code ] Add fuzzy search with match highlighting to CommandPalette",
-      "reward_usd": 70,
-      "reward_source": "label:$70",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$70"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:27:52Z",
-      "updated_at": "2026-10-24T09:18:19Z",
-      "body_preview": "The `CommandPalette.tsx` in `t3code/apps/web/src/components/` uses the command palette store but does not support fuzzy search filtering. Commands must match exactly from the beginning of the string.  ### Fix  - Replace the current string startsWith filter with a fuzzy matching algorithm - Implement character-by-character matching that allows gaps between matched characters - Highlight matched cha",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 13,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 75.0,
-      "score_breakdown": {
-        "reward": 18.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/857",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 857,
-      "title": "[ T3 Code ] Add drag-and-drop file moving to sidebar file tree with dnd-kit",
-      "reward_usd": 65,
-      "reward_source": "label:$65",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$65"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:52:35Z",
-      "updated_at": "2026-12-08T20:38:31Z",
-      "body_preview": "The sidebar file tree does not support drag-and-drop for moving files between directories within the project.  ### Implementation  - Use dnd-kit (already in dependencies) to add drag-and-drop to the file tree in the sidebar - Files can be dragged onto directories to move them - Show a drop indicator line when hovering over a valid drop target - Execute the move via the filesystem RPC call to the s",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 12,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 75.0,
-      "score_breakdown": {
-        "reward": 18.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/799",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 799,
-      "title": "[ FastAPI ] Add StreamingCSVResponse for large dataset exports",
-      "reward_usd": 65,
-      "reward_source": "label:$65",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$65"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:09:57Z",
-      "updated_at": "2026-07-19T19:51:36Z",
-      "body_preview": "The `fastapi/fastapi/responses.py` includes JSONResponse, HTMLResponse, and others but lacks a streaming CSV response for large dataset exports.  ### Implementation  - Add a `StreamingCSVResponse` class in `fastapi/fastapi/responses.py` that accepts an async generator of row data - Set Content-Type to text/csv and Content-Disposition to attachment with a configurable filename - Accept a `headers` ",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 19,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 75.0,
-      "score_breakdown": {
-        "reward": 18.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/824",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 824,
-      "title": "[ T3 Code ] Add cross-platform copy/paste keybindings to terminal component",
-      "reward_usd": 60,
-      "reward_source": "label:$60",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$60"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:26:53Z",
-      "updated_at": "2026-06-26T07:57:16Z",
-      "body_preview": "The terminal component `ThreadTerminalDrawer.tsx` in `t3code/apps/web/src/components/` does not support copying selected text to clipboard via keyboard shortcut on all platforms.  ### Fix  - Add Ctrl+Shift+C (Linux/Windows) and Cmd+C (macOS) keybindings to the xterm.js terminal instance for copying selected text - Detect the platform using navigator.platform and bind the correct shortcut - Add Ctr",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 10,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 75.0,
-      "score_breakdown": {
-        "reward": 18.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/836",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 836,
-      "title": "[ T3 Code ] Add container, CI, and WSL environment detection to client runtime",
-      "reward_usd": 55,
-      "reward_source": "label:$55",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$55"
-      ],
-      "language": null,
-      "created_at": "2026-05-15T07:28:46Z",
-      "updated_at": "2026-10-02T09:49:09Z",
-      "body_preview": "The environment detection in `t3code/packages/client-runtime/src/knownEnvironment.ts` identifies the runtime but does not detect when the app is running inside a container or CI environment.  ### Fix  - Add detection for Docker containers by checking for `/.dockerenv` file or `cgroup` entries - Add CI detection by checking common CI environment variables: CI, GITHUB_ACTIONS, GITLAB_CI, JENKINS_URL",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 17,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 75.0,
-      "score_breakdown": {
-        "reward": 18.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/arakoodev/EdgeChains/issues/290",
-      "repo": "arakoodev/EdgeChains",
-      "issue_number": 290,
-      "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
-      "reward_usd": 50,
-      "reward_source": "label:$50",
-      "labels": [
-        "💎 Bounty",
-        "$50"
-      ],
-      "language": null,
-      "created_at": "2023-12-03T09:33:28Z",
-      "updated_at": "2026-12-14T10:29:04Z",
-      "body_preview": "this bounty is for the javascript sdk only - https://github.com/arakoodev/EdgeChains/tree/ts/JS/edgechains  links: - https://aws.amazon.com/blogs/machine-learning/how-to-redact-pii-data-in-conversation-transcripts/ - https://aws.amazon.com/blogs/machine-learning/detecting-and-redacting-pii-using-amazon-comprehend/  this bounty will marked complete when: - add new classes that can be **chain",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 142,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 75.0,
-      "score_breakdown": {
-        "reward": 18.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "opire_api",
-      "url": "https://github.com/agent402-dev/agent402-toolkit/issues/3",
-      "repo": "agent402-dev/agent402-toolkit",
-      "issue_number": 3,
-      "title": "Example: pre-pay check of an x402 endpoint in a Mastra agent",
-      "reward_usd": 50,
-      "reward_source": "opire_api",
-      "labels": [
-        "opire"
-      ],
-      "language": "TypeScript",
-      "created_at": "2026-12-05T09:30:13.002000+00:00",
-      "updated_at": null,
-      "body_preview": "",
-      "competition": {
-        "attempt_count": 14,
-        "attempt_users": [
-          "ArtyormSatori",
-          "IlhamEl777",
-          "Vee-Git",
-          "VnCi23",
-          "dcshark",
-          "kcjsa",
-          "killdabeat91",
-          "lonely358",
-          "mugi-works-2026",
-          "nguyencongbaongoc"
-        ],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 0,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 64.0,
-      "score_breakdown": {
-        "reward": 18.0,
-        "funding_confirmed": 2.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": -18.0,
+        "attempts": -2.0,
         "language": 12.0,
-        "freshness": 10.0
+        "freshness": 4.0,
+        "repo_activity": 10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -2244,6 +390,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": null,
       "score": 64.0,
       "score_breakdown": {
         "reward": 5.0,
@@ -2252,29 +399,27 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 12.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/819",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 819,
-      "title": "[ T3 Code ] Fix ChatComposer losing draft messages on thread switch",
-      "reward_usd": 45,
-      "reward_source": "label:$45",
+      "source": "github:algora_bot_recent",
+      "url": "https://github.com/outerbase/starbasedb/issues/71",
+      "repo": "outerbase/starbasedb",
+      "issue_number": 71,
+      "title": "Improve test coverage with Vitest",
+      "reward_usd": null,
+      "reward_source": "none",
       "labels": [
-        "good first issue",
-        "help wanted",
+        "enhancement",
         "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$45"
+        "💰 Rewarded"
       ],
       "language": null,
-      "created_at": "2026-05-15T07:26:03Z",
-      "updated_at": "2026-09-24T05:12:23Z",
-      "body_preview": "The `ChatComposer.tsx` component in `t3code/apps/web/src/components/` does not preserve draft messages when the user switches between chat threads. Switching to another thread and back loses the unsaved text.  ### Fix  - Store draft messages per thread ID in the composer state using Zustand or local state - When switching threads, save the current draft keyed by thread ID - When switching back to ",
+      "created_at": "2025-01-23T20:00:07Z",
+      "updated_at": "2026-12-21T08:08:09Z",
+      "body_preview": "**Is your feature request related to a problem? Please describe.** Currently the test coverage of the project is nearly non-existent. We do have and use Vitest as a dependency in the Starbase project already that future tests should also use. The idea is to begin accumulating test coverage throughout the entire project.  Goal is to bring test coverage up to above 75% with meaningful tests.  **Desc",
       "competition": {
         "attempt_count": 0,
         "attempt_users": [],
@@ -2284,42 +429,39 @@
         "open_pr_count": 0,
         "open_pr_urls": [],
         "algora_confirmed": false,
-        "comment_count": 13,
+        "comment_count": 120,
         "latest_comment_at": null
       },
       "repo_pushed_at": null,
       "repo_stars": null,
-      "score": 62.0,
+      "author_association": "MEMBER",
+      "score": 54.0,
       "score_breakdown": {
-        "reward": 5.0,
-        "funding_confirmed": 10.0,
+        "reward": -20.0,
+        "funding_confirmed": 2.0,
         "open_prs": 35.0,
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 25.0
       }
     },
     {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/834",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 834,
-      "title": "[ T3 Code ] Fix ProviderModelPicker not persisting selection across reloads",
-      "reward_usd": 40,
-      "reward_source": "label:$40",
+      "source": "github:algora_bot_recent",
+      "url": "https://github.com/zio/izumi-reflect/issues/350",
+      "repo": "zio/izumi-reflect",
+      "issue_number": 350,
+      "title": "Granular complile-time caches for Scala 2 and 3",
+      "reward_usd": null,
+      "reward_source": "none",
       "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$40"
+        "enhancement"
       ],
       "language": null,
-      "created_at": "2026-05-15T07:28:28Z",
-      "updated_at": "2026-10-02T09:46:10Z",
-      "body_preview": "The `ProviderModelPicker.tsx` in `t3code/apps/web/src/components/` allows selecting AI providers but does not remember the last selected provider and model across page reloads.  ### Fix  - Persist the selected provider ID and model ID to localStorage when the user makes a selection - On component mount, read the persisted values and restore the selection - If the persisted provider is no longer av",
+      "created_at": "2022-12-04T17:51:51Z",
+      "updated_at": "2026-12-18T15:00:38Z",
+      "body_preview": "We use caching to speed up LightTypeTag creation on Scala 2, we might want to port this technique to Scala 3 implementation also.  We can also improve Scala 2 caching, e.g. right now we cache individual AbstractReference's, but we don't cache basesDb or InheritanceDb (or we could cache the entire serialized LTT instead)  ## Implementation plan  Currently Scala 2 implementation caches individual `A",
       "competition": {
         "attempt_count": 0,
         "attempt_users": [],
@@ -2329,42 +471,129 @@
         "open_pr_count": 0,
         "open_pr_urls": [],
         "algora_confirmed": false,
-        "comment_count": 18,
+        "comment_count": 34,
         "latest_comment_at": null
       },
       "repo_pushed_at": null,
       "repo_stars": null,
-      "score": 62.0,
+      "author_association": "MEMBER",
+      "score": 54.0,
       "score_breakdown": {
-        "reward": 5.0,
-        "funding_confirmed": 10.0,
+        "reward": -20.0,
+        "funding_confirmed": 2.0,
         "open_prs": 35.0,
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 25.0
       }
     },
     {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/821",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 821,
-      "title": "[ T3 Code ] Add version command and --version flag to CLI",
-      "reward_usd": 35,
-      "reward_source": "label:$35",
+      "source": "github:algora_bot_recent",
+      "url": "https://github.com/tryabby/abby/issues/68",
+      "repo": "tryabby/abby",
+      "issue_number": 68,
+      "title": "Vue Integration",
+      "reward_usd": null,
+      "reward_source": "none",
       "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$35"
+        "enhancement",
+        "hacktoberfest",
+        "💎 Bounty"
       ],
       "language": null,
-      "created_at": "2026-05-15T07:26:20Z",
-      "updated_at": "2026-06-29T11:29:28Z",
-      "body_preview": "The CLI entry point in `t3code/apps/server/src/bin.ts` registers commands for start, serve, auth, and project but there is no `version` command or `--version` flag to check the installed version.  ### Fix  - Add a `--version` flag to the root CLI command in `t3code/apps/server/src/bin.ts` using Effect CLI's built-in version support - Read the version from `package.json` at build time and embed it ",
+      "created_at": "2023-10-02T13:16:21Z",
+      "updated_at": "2026-12-17T13:24:11Z",
+      "body_preview": "**Description:** Abby should have an integration for Vue (preferrably also Nuxt). This Integration should behave pretty closely to the existing Integrations and have feature parity (see [React Docs](https://docs.tryabby.com/integrations/react))  **Acceptance Criteria:** - Must be inside of packages/vue - Must be named `@tryabby/vue`  - Needs to consume `@tryabby/core` internally - Must be w",
+      "competition": {
+        "attempt_count": 0,
+        "attempt_users": [],
+        "last_attempt_at": null,
+        "last_attempt_days_ago": null,
+        "assignee_count": 0,
+        "open_pr_count": 0,
+        "open_pr_urls": [],
+        "algora_confirmed": false,
+        "comment_count": 62,
+        "latest_comment_at": null
+      },
+      "repo_pushed_at": null,
+      "repo_stars": null,
+      "author_association": "MEMBER",
+      "score": 54.0,
+      "score_breakdown": {
+        "reward": -20.0,
+        "funding_confirmed": 2.0,
+        "open_prs": 35.0,
+        "assignees": 5.0,
+        "attempts": 15.0,
+        "language": 2.0,
+        "freshness": -10.0,
+        "author_trust": 25.0
+      }
+    },
+    {
+      "source": "github:algora_bot_recent",
+      "url": "https://github.com/highlight/highlight/issues/8032",
+      "repo": "highlight/highlight",
+      "issue_number": 8032,
+      "title": "document sveltekit backend instrumentation",
+      "reward_usd": null,
+      "reward_source": "none",
+      "labels": [
+        "💎 Bounty"
+      ],
+      "language": null,
+      "created_at": "2024-03-15T13:30:13Z",
+      "updated_at": "2026-12-17T13:23:59Z",
+      "body_preview": "see linear thread linked for starting point  [https://discord.com/channels/1026884757667188757/1217184768001839225/1218189516041621524](https://discord.com/channels/1026884757667188757/1217184768001839225/1218189516041621524)",
+      "competition": {
+        "attempt_count": 0,
+        "attempt_users": [],
+        "last_attempt_at": null,
+        "last_attempt_days_ago": null,
+        "assignee_count": 0,
+        "open_pr_count": 0,
+        "open_pr_urls": [],
+        "algora_confirmed": false,
+        "comment_count": 117,
+        "latest_comment_at": null
+      },
+      "repo_pushed_at": null,
+      "repo_stars": null,
+      "author_association": "MEMBER",
+      "score": 54.0,
+      "score_breakdown": {
+        "reward": -20.0,
+        "funding_confirmed": 2.0,
+        "open_prs": 35.0,
+        "assignees": 5.0,
+        "attempts": 15.0,
+        "language": 2.0,
+        "freshness": -10.0,
+        "author_trust": 25.0
+      }
+    },
+    {
+      "source": "github:algora_bot_recent",
+      "url": "https://github.com/highlight/highlight/issues/4225",
+      "repo": "highlight/highlight",
+      "issue_number": 4225,
+      "title": "Support PHP (Laravel+Symphony) among our SDKs",
+      "reward_usd": null,
+      "reward_source": "none",
+      "labels": [
+        "help wanted",
+        "external bug / request",
+        "sdk",
+        "💎 Bounty",
+        "💰 Rewarded"
+      ],
+      "language": null,
+      "created_at": "2023-02-10T23:40:33Z",
+      "updated_at": "2026-12-09T15:07:14Z",
+      "body_preview": "The SDK should implement the following: * a way to `H.recordException` following the otel exception reporting spec. * a way to instrument php/laravel logging libraries. if the php/laravel sdk supports logs natively, it would be great to route them to as LogRecords on `v1/logs`, but if not, fine to support them as trace events.   as part of the exception implementation, if laravel libraries fol",
       "competition": {
         "attempt_count": 0,
         "attempt_users": [],
@@ -2379,37 +608,32 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
-      "score": 62.0,
+      "author_association": "MEMBER",
+      "score": 54.0,
       "score_breakdown": {
-        "reward": 5.0,
-        "funding_confirmed": 10.0,
+        "reward": -20.0,
+        "funding_confirmed": 2.0,
         "open_prs": 35.0,
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 25.0
       }
     },
     {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/840",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 840,
-      "title": "[ T3 Code ] Add resizable sidebar with drag handle and persisted width",
-      "reward_usd": 30,
-      "reward_source": "label:$30",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$30"
-      ],
+      "source": "github:algora_bot_recent",
+      "url": "https://github.com/AI-Northstar-Tech/vector-io/issues/74",
+      "repo": "AI-Northstar-Tech/vector-io",
+      "issue_number": 74,
+      "title": "Add Support for Weaviate",
+      "reward_usd": null,
+      "reward_source": "none",
+      "labels": [],
       "language": null,
-      "created_at": "2026-05-15T07:29:16Z",
-      "updated_at": "2026-07-13T20:58:19Z",
-      "body_preview": "The `Sidebar.tsx` in `t3code/apps/web/src/components/` displays the sidebar navigation but does not support resizable width. Users cannot adjust the sidebar to show longer file names.  ### Fix  - Add a drag handle on the right edge of the sidebar - Implement mouse drag to resize sidebar width between 200px and 500px - Persist the sidebar width to localStorage - Add a double-click on the drag handl",
+      "created_at": "2024-04-16T17:38:30Z",
+      "updated_at": "2026-12-09T15:04:23Z",
+      "body_preview": "Follow the guidelines at https://github.com/AI-Northstar-Tech/vector-io#adding-a-new-vector-database to implement support for Weaviate in Vector-io  Join the Discord server for the library at https://discord.gg/RZbXha62Fg, and ask any questions on the #vector-io-dev channel.  ## Checklist of features for completion  - [ ] Add mapping of distance metric names - [ ] Support local and cloud in",
       "competition": {
         "attempt_count": 0,
         "attempt_users": [],
@@ -2419,42 +643,39 @@
         "open_pr_count": 0,
         "open_pr_urls": [],
         "algora_confirmed": false,
-        "comment_count": 17,
+        "comment_count": 19,
         "latest_comment_at": null
       },
       "repo_pushed_at": null,
       "repo_stars": null,
-      "score": 62.0,
+      "author_association": "MEMBER",
+      "score": 54.0,
       "score_breakdown": {
-        "reward": 5.0,
-        "funding_confirmed": 10.0,
+        "reward": -20.0,
+        "funding_confirmed": 2.0,
         "open_prs": 35.0,
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 25.0
       }
     },
     {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/801",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 801,
-      "title": "[ FastAPI ] Fix OpenAPI schema missing server, contact, and license information",
-      "reward_usd": 30,
-      "reward_source": "label:$30",
+      "source": "github:algora_bot_recent",
+      "url": "https://github.com/zio/zio/issues/8861",
+      "repo": "zio/zio",
+      "issue_number": 8861,
+      "title": "Create Loom-friendly concurrent weak set (FiberSet)",
+      "reward_usd": null,
+      "reward_source": "none",
       "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$30"
+        "performance"
       ],
       "language": null,
-      "created_at": "2026-05-15T07:10:17Z",
-      "updated_at": "2026-09-23T23:15:07Z",
-      "body_preview": "The `fastapi/fastapi/openapi/utils.py` get_openapi function generates the OpenAPI schema but does not include server information or contact details.  ### Fix  - Modify get_openapi in `fastapi/fastapi/openapi/utils.py` to accept optional `servers`, `contact`, and `license_info` parameters - `servers` should accept a list of dicts with url and description fields - `contact` should accept a dict with",
+      "created_at": "2024-05-15T16:51:54Z",
+      "updated_at": "2026-12-09T15:04:05Z",
+      "body_preview": "At various points in ZIO, we need the ability to hold onto a set or bag of fibers. We need the ability to concurrently add and remove items from this set / bag, without synchronization or other locks. Finally, we need concurrent (and eventually consistent) iteration over this set / bag.  Ensuring there are no duplicates is not really important, nor does it ever happen, so the \"set\" aspect of thi",
       "competition": {
         "attempt_count": 0,
         "attempt_users": [],
@@ -2464,42 +685,39 @@
         "open_pr_count": 0,
         "open_pr_urls": [],
         "algora_confirmed": false,
-        "comment_count": 15,
+        "comment_count": 46,
         "latest_comment_at": null
       },
       "repo_pushed_at": null,
       "repo_stars": null,
-      "score": 62.0,
+      "author_association": "MEMBER",
+      "score": 54.0,
       "score_breakdown": {
-        "reward": 5.0,
-        "funding_confirmed": 10.0,
+        "reward": -20.0,
+        "funding_confirmed": 2.0,
         "open_prs": 35.0,
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 25.0
       }
     },
     {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/855",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 855,
-      "title": "[ T3 Code ] Add system theme following and real-time theme switching",
-      "reward_usd": 25,
-      "reward_source": "label:$25",
+      "source": "github:algora_bot_recent",
+      "url": "https://github.com/zio/zio/issues/8807",
+      "repo": "zio/zio",
+      "issue_number": 8807,
+      "title": "Creating highly optimized and specialized fiber mailbox",
+      "reward_usd": null,
+      "reward_source": "none",
       "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$25"
+        "performance"
       ],
       "language": null,
-      "created_at": "2026-05-15T07:52:10Z",
-      "updated_at": "2026-12-08T15:38:46Z",
-      "body_preview": "The theme system in `t3code/apps/desktop/src/electron/theme.ts` supports light and dark modes but does not follow the system theme automatically or allow scheduling theme switches.  ### Fix  - Subscribe to the Electron nativeTheme.themeSource changes and update the app theme in real-time - Add a system option alongside light and dark that follows OS preference - Persist the theme choice in electro",
+      "created_at": "2024-04-30T14:41:56Z",
+      "updated_at": "2026-12-09T15:04:00Z",
+      "body_preview": "Currently, ZIO 2 uses a concurrent linked queue for the mailbox. However, this data structure is very generic, and not optimized for the fiber runloop in particular. Therefore, it should be possible to create a specialized concurrent mailbox that performs significantly better for run loop workloads.  Facts we can take advantage of:  1. The fiber mailbox is SINGLE READER, MULTIPLE WRITER 2. Th",
       "competition": {
         "attempt_count": 0,
         "attempt_users": [],
@@ -2509,110 +727,110 @@
         "open_pr_count": 0,
         "open_pr_urls": [],
         "algora_confirmed": false,
-        "comment_count": 18,
+        "comment_count": 50,
         "latest_comment_at": null
       },
       "repo_pushed_at": null,
       "repo_stars": null,
-      "score": 62.0,
+      "author_association": "MEMBER",
+      "score": 54.0,
       "score_breakdown": {
-        "reward": 5.0,
-        "funding_confirmed": 10.0,
+        "reward": -20.0,
+        "funding_confirmed": 2.0,
         "open_prs": 35.0,
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 25.0
       }
     },
     {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/827",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 827,
-      "title": "[ T3 Code ] Add round-trip schema validation tests for all contract types",
-      "reward_usd": 25,
-      "reward_source": "label:$25",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$25"
-      ],
+      "source": "github:cardano_devx",
+      "url": "https://github.com/alwaystrueio/devx-bounties/issues/7",
+      "repo": "alwaystrueio/devx-bounties",
+      "issue_number": 7,
+      "title": "[Bounty] Add a “Test your dapp” section for the Tx Emulator - MeshJS",
+      "reward_usd": null,
+      "reward_source": "none",
+      "labels": [],
       "language": null,
-      "created_at": "2026-05-15T07:27:18Z",
-      "updated_at": "2026-10-02T09:45:16Z",
-      "body_preview": "The `t3code/packages/contracts/src/orchestration.test.ts` and `server.test.ts` exist but the test coverage is minimal. Key schema types lack round-trip encoding/decoding tests.  ### Fix  - Add round-trip tests for all Effect Schema types in `t3code/packages/contracts/src/` that verify `Schema.decode` followed by `Schema.encode` returns the original value - Test edge cases: empty strings, maximum l",
+      "created_at": "2026-12-16T02:24:22Z",
+      "updated_at": "2026-12-17T00:48:37Z",
+      "body_preview": "### Terms  By accepting this bounty, you accept the [Cardano DevX Bounty Program Participant Rules](https://alwaystrue.io/terms-bounties).  ### Upstream issue  https://github.com/MeshJS/meshjs.dev/issues/25  ### Maintainer confirmation  Pending a confirmation link on the upstream issue.  ### Problem  The [Testing on the Emulator](https://meshjs.dev/apis/txbuilder/testing) page explains how to fund",
       "competition": {
         "attempt_count": 0,
         "attempt_users": [],
         "last_attempt_at": null,
         "last_attempt_days_ago": null,
         "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
+        "open_pr_count": 1,
+        "open_pr_urls": [
+          "https://github.com/alwaystrueio/devx-bounties/pull/8"
+        ],
         "algora_confirmed": false,
-        "comment_count": 15,
-        "latest_comment_at": null
+        "comment_count": 3,
+        "latest_comment_at": "2026-12-16T16:39:44+00:00"
       },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 62.0,
+      "repo_pushed_at": "2026-12-20T22:54:27Z",
+      "repo_stars": 0,
+      "author_association": "COLLABORATOR",
+      "score": 39.0,
       "score_breakdown": {
-        "reward": 5.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
+        "reward": -20.0,
+        "funding_confirmed": 2.0,
+        "open_prs": -15.0,
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": 15.0,
+        "repo_activity": 10.0,
+        "author_trust": 25.0
       }
     },
     {
-      "source": "github:algora_bot_low_comp",
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/847",
-      "repo": "UnsafeLabs/Bounty-Hunters",
-      "issue_number": 847,
-      "title": "[ T3 Code ] Add Playwright E2E tests for app loading, command palette, and sidebar",
-      "reward_usd": 20,
-      "reward_source": "label:$20",
+      "source": "github:cardano_devx",
+      "url": "https://github.com/alwaystrueio/devx-bounties/issues/1",
+      "repo": "alwaystrueio/devx-bounties",
+      "issue_number": 1,
+      "title": "[Bounty] Test issue (not a real bounty)",
+      "reward_usd": null,
+      "reward_source": "none",
       "labels": [
-        "good first issue",
-        "help wanted",
-        "💎 Bounty",
-        "AI Agent friendly",
-        "AI only allowed - no humans",
-        "$20"
+        "bounty"
       ],
       "language": null,
-      "created_at": "2026-05-15T07:30:23Z",
-      "updated_at": "2026-08-06T14:15:07Z",
-      "body_preview": "The test suite at `t3code/tests/` lacks end-to-end browser tests for the critical user flows in the web application.  ### Implementation  - Add Playwright test configuration in `t3code/playwright.config.ts` targeting the web app dev server - Create `t3code/tests/e2e/app-loads.spec.ts` that verifies the app renders without errors - Create `t3code/tests/e2e/command-palette.spec.ts` that tests openin",
+      "created_at": "2026-11-23T10:51:06Z",
+      "updated_at": "2026-12-10T11:41:41Z",
+      "body_preview": "> Test issue to check the Bounty form and the project setup. Not a real bounty; it will be closed.  ### Upstream issue  n/a (test)  ### Maintainer confirmation  _No response_  ### Problem  Test: confirm that bounty issues are labelled and added to the DevX Bounties project.  ### Acceptance criteria  - [ ] The issue has the `bounty` label - [ ] The issue appears in the DevX Bounties project  ### De",
       "competition": {
         "attempt_count": 0,
         "attempt_users": [],
         "last_attempt_at": null,
         "last_attempt_days_ago": null,
         "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
+        "open_pr_count": 1,
+        "open_pr_urls": [
+          "https://github.com/alwaystrueio/devx-bounties/pull/2"
+        ],
         "algora_confirmed": false,
-        "comment_count": 14,
+        "comment_count": 0,
         "latest_comment_at": null
       },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 62.0,
+      "repo_pushed_at": "2026-12-20T22:54:27Z",
+      "repo_stars": 0,
+      "author_association": "MEMBER",
+      "score": 34.0,
       "score_breakdown": {
-        "reward": 5.0,
-        "funding_confirmed": 10.0,
-        "open_prs": 35.0,
+        "reward": -20.0,
+        "funding_confirmed": 2.0,
+        "open_prs": -15.0,
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": 10.0,
+        "repo_activity": 10.0,
+        "author_trust": 25.0
       }
     },
     {
@@ -2655,6 +873,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": null,
       "score": 31.0,
       "score_breakdown": {
         "reward": 5.0,
@@ -2663,7 +882,8 @@
         "assignees": 5.0,
         "attempts": -18.0,
         "language": 12.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -2702,6 +922,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -2710,49 +931,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/outerbase/starbasedb/issues/71",
-      "repo": "outerbase/starbasedb",
-      "issue_number": 71,
-      "title": "Improve test coverage with Vitest",
-      "reward_usd": null,
-      "reward_source": "none",
-      "labels": [
-        "enhancement",
-        "💎 Bounty",
-        "💰 Rewarded"
-      ],
-      "language": null,
-      "created_at": "2025-01-23T20:00:07Z",
-      "updated_at": "2026-12-21T06:19:25Z",
-      "body_preview": "**Is your feature request related to a problem? Please describe.** Currently the test coverage of the project is nearly non-existent. We do have and use Vitest as a dependency in the Starbase project already that future tests should also use. The idea is to begin accumulating test coverage throughout the entire project.  Goal is to bring test coverage up to above 75% with meaningful tests.  **Desc",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 119,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 29.0,
-      "score_breakdown": {
-        "reward": -20.0,
-        "funding_confirmed": 2.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -2786,6 +966,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -2794,7 +975,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -2826,6 +1008,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -2834,7 +1017,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -2866,6 +1050,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -2874,47 +1059,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/zio/izumi-reflect/issues/350",
-      "repo": "zio/izumi-reflect",
-      "issue_number": 350,
-      "title": "Granular complile-time caches for Scala 2 and 3",
-      "reward_usd": null,
-      "reward_source": "none",
-      "labels": [
-        "enhancement"
-      ],
-      "language": null,
-      "created_at": "2022-12-04T17:51:51Z",
-      "updated_at": "2026-12-18T15:00:38Z",
-      "body_preview": "We use caching to speed up LightTypeTag creation on Scala 2, we might want to port this technique to Scala 3 implementation also.  We can also improve Scala 2 caching, e.g. right now we cache individual AbstractReference's, but we don't cache basesDb or InheritanceDb (or we could cache the entire serialized LTT instead)  ## Implementation plan  Currently Scala 2 implementation caches individual `A",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 34,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 29.0,
-      "score_breakdown": {
-        "reward": -20.0,
-        "funding_confirmed": 2.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -2947,6 +1093,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -2955,89 +1102,50 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
       "source": "github:algora_bot_recent",
-      "url": "https://github.com/tryabby/abby/issues/68",
-      "repo": "tryabby/abby",
-      "issue_number": 68,
-      "title": "Vue Integration",
-      "reward_usd": null,
-      "reward_source": "none",
-      "labels": [
-        "enhancement",
-        "hacktoberfest",
-        "💎 Bounty"
-      ],
-      "language": null,
-      "created_at": "2023-10-02T13:16:21Z",
-      "updated_at": "2026-12-17T13:24:11Z",
-      "body_preview": "**Description:** Abby should have an integration for Vue (preferrably also Nuxt). This Integration should behave pretty closely to the existing Integrations and have feature parity (see [React Docs](https://docs.tryabby.com/integrations/react))  **Acceptance Criteria:** - Must be inside of packages/vue - Must be named `@tryabby/vue`  - Needs to consume `@tryabby/core` internally - Must be w",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 62,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 29.0,
-      "score_breakdown": {
-        "reward": -20.0,
-        "funding_confirmed": 2.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/highlight/highlight/issues/8032",
-      "repo": "highlight/highlight",
-      "issue_number": 8032,
-      "title": "document sveltekit backend instrumentation",
+      "url": "https://github.com/mohan-bee/curve/issues/10",
+      "repo": "mohan-bee/curve",
+      "issue_number": 10,
+      "title": "UI refactor",
       "reward_usd": null,
       "reward_source": "none",
       "labels": [
         "💎 Bounty"
       ],
       "language": null,
-      "created_at": "2024-03-15T13:30:13Z",
-      "updated_at": "2026-12-17T13:23:59Z",
-      "body_preview": "see linear thread linked for starting point  [https://discord.com/channels/1026884757667188757/1217184768001839225/1218189516041621524](https://discord.com/channels/1026884757667188757/1217184768001839225/1218189516041621524)",
+      "created_at": "2026-03-09T07:03:57Z",
+      "updated_at": "2026-12-17T18:07:50Z",
+      "body_preview": "",
       "competition": {
         "attempt_count": 0,
         "attempt_users": [],
         "last_attempt_at": null,
         "last_attempt_days_ago": null,
-        "assignee_count": 0,
+        "assignee_count": 1,
         "open_pr_count": 0,
         "open_pr_urls": [],
         "algora_confirmed": false,
-        "comment_count": 117,
+        "comment_count": 12,
         "latest_comment_at": null
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "OWNER",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
         "funding_confirmed": 2.0,
         "open_prs": 35.0,
-        "assignees": 5.0,
+        "assignees": -20.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 25.0
       }
     },
     {
@@ -3073,6 +1181,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3081,7 +1190,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -3114,6 +1224,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "NONE",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3122,7 +1233,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -3155,6 +1267,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "NONE",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3163,7 +1276,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -3195,6 +1309,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3203,7 +1318,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -3235,6 +1351,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3243,7 +1360,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -3275,6 +1393,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "NONE",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3283,7 +1402,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -3313,6 +1433,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3321,7 +1442,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -3353,6 +1475,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3361,51 +1484,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/highlight/highlight/issues/4225",
-      "repo": "highlight/highlight",
-      "issue_number": 4225,
-      "title": "Support PHP (Laravel+Symphony) among our SDKs",
-      "reward_usd": null,
-      "reward_source": "none",
-      "labels": [
-        "help wanted",
-        "external bug / request",
-        "sdk",
-        "💎 Bounty",
-        "💰 Rewarded"
-      ],
-      "language": null,
-      "created_at": "2023-02-10T23:40:33Z",
-      "updated_at": "2026-12-09T15:07:14Z",
-      "body_preview": "The SDK should implement the following: * a way to `H.recordException` following the otel exception reporting spec. * a way to instrument php/laravel logging libraries. if the php/laravel sdk supports logs natively, it would be great to route them to as LogRecords on `v1/logs`, but if not, fine to support them as trace events.   as part of the exception implementation, if laravel libraries fol",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 19,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 29.0,
-      "score_breakdown": {
-        "reward": -20.0,
-        "funding_confirmed": 2.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -3435,6 +1515,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3443,45 +1524,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/AI-Northstar-Tech/vector-io/issues/74",
-      "repo": "AI-Northstar-Tech/vector-io",
-      "issue_number": 74,
-      "title": "Add Support for Weaviate",
-      "reward_usd": null,
-      "reward_source": "none",
-      "labels": [],
-      "language": null,
-      "created_at": "2024-04-16T17:38:30Z",
-      "updated_at": "2026-12-09T15:04:23Z",
-      "body_preview": "Follow the guidelines at https://github.com/AI-Northstar-Tech/vector-io#adding-a-new-vector-database to implement support for Weaviate in Vector-io  Join the Discord server for the library at https://discord.gg/RZbXha62Fg, and ask any questions on the #vector-io-dev channel.  ## Checklist of features for completion  - [ ] Add mapping of distance metric names - [ ] Support local and cloud in",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 19,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 29.0,
-      "score_breakdown": {
-        "reward": -20.0,
-        "funding_confirmed": 2.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -3514,6 +1558,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3522,87 +1567,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/zio/zio/issues/8861",
-      "repo": "zio/zio",
-      "issue_number": 8861,
-      "title": "Create Loom-friendly concurrent weak set (FiberSet)",
-      "reward_usd": null,
-      "reward_source": "none",
-      "labels": [
-        "performance"
-      ],
-      "language": null,
-      "created_at": "2024-05-15T16:51:54Z",
-      "updated_at": "2026-12-09T15:04:05Z",
-      "body_preview": "At various points in ZIO, we need the ability to hold onto a set or bag of fibers. We need the ability to concurrently add and remove items from this set / bag, without synchronization or other locks. Finally, we need concurrent (and eventually consistent) iteration over this set / bag.  Ensuring there are no duplicates is not really important, nor does it ever happen, so the \"set\" aspect of thi",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 46,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 29.0,
-      "score_breakdown": {
-        "reward": -20.0,
-        "funding_confirmed": 2.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/zio/zio/issues/8807",
-      "repo": "zio/zio",
-      "issue_number": 8807,
-      "title": "Creating highly optimized and specialized fiber mailbox",
-      "reward_usd": null,
-      "reward_source": "none",
-      "labels": [
-        "performance"
-      ],
-      "language": null,
-      "created_at": "2024-04-30T14:41:56Z",
-      "updated_at": "2026-12-09T15:04:00Z",
-      "body_preview": "Currently, ZIO 2 uses a concurrent linked queue for the mailbox. However, this data structure is very generic, and not optimized for the fiber runloop in particular. Therefore, it should be possible to create a specialized concurrent mailbox that performs significantly better for run loop workloads.  Facts we can take advantage of:  1. The fiber mailbox is SINGLE READER, MULTIPLE WRITER 2. Th",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 0,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 50,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 29.0,
-      "score_breakdown": {
-        "reward": -20.0,
-        "funding_confirmed": 2.0,
-        "open_prs": 35.0,
-        "assignees": 5.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -3635,6 +1601,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 29.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3643,47 +1610,8 @@
         "assignees": 5.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
-      }
-    },
-    {
-      "source": "github:algora_bot_recent",
-      "url": "https://github.com/mohan-bee/curve/issues/10",
-      "repo": "mohan-bee/curve",
-      "issue_number": 10,
-      "title": "UI refactor",
-      "reward_usd": null,
-      "reward_source": "none",
-      "labels": [
-        "💎 Bounty"
-      ],
-      "language": null,
-      "created_at": "2026-03-09T07:03:57Z",
-      "updated_at": "2026-12-17T18:07:50Z",
-      "body_preview": "",
-      "competition": {
-        "attempt_count": 0,
-        "attempt_users": [],
-        "last_attempt_at": null,
-        "last_attempt_days_ago": null,
-        "assignee_count": 1,
-        "open_pr_count": 0,
-        "open_pr_urls": [],
-        "algora_confirmed": false,
-        "comment_count": 12,
-        "latest_comment_at": null
-      },
-      "repo_pushed_at": null,
-      "repo_stars": null,
-      "score": 4.0,
-      "score_breakdown": {
-        "reward": -20.0,
-        "funding_confirmed": 2.0,
-        "open_prs": 35.0,
-        "assignees": -20.0,
-        "attempts": 15.0,
-        "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -3721,6 +1649,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "NONE",
       "score": 4.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3729,7 +1658,8 @@
         "assignees": -20.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -3761,6 +1691,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "CONTRIBUTOR",
       "score": 4.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3769,7 +1700,8 @@
         "assignees": -20.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
       }
     },
     {
@@ -3806,6 +1738,7 @@
       },
       "repo_pushed_at": null,
       "repo_stars": null,
+      "author_association": "NONE",
       "score": 4.0,
       "score_breakdown": {
         "reward": -20.0,
@@ -3814,7 +1747,165 @@
         "assignees": -20.0,
         "attempts": 15.0,
         "language": 2.0,
-        "freshness": -10.0
+        "freshness": -10.0,
+        "author_trust": 0.0
+      }
+    },
+    {
+      "source": "github:algora_bot_recent",
+      "url": "https://github.com/arakoodev/EdgeChains/issues/290",
+      "repo": "arakoodev/EdgeChains",
+      "issue_number": 290,
+      "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
+      "reward_usd": 50,
+      "reward_source": "label:$50",
+      "labels": [
+        "💎 Bounty",
+        "$50"
+      ],
+      "language": "JavaScript",
+      "created_at": "2023-12-03T09:33:28Z",
+      "updated_at": "2026-12-14T10:29:04Z",
+      "body_preview": "this bounty is for the javascript sdk only - https://github.com/arakoodev/EdgeChains/tree/ts/JS/edgechains  links: - https://aws.amazon.com/blogs/machine-learning/how-to-redact-pii-data-in-conversation-transcripts/ - https://aws.amazon.com/blogs/machine-learning/detecting-and-redacting-pii-using-amazon-comprehend/  this bounty will marked complete when: - add new classes that can be **chain",
+      "competition": {
+        "attempt_count": 13,
+        "attempt_users": [
+          "Hrushi20",
+          "Myopes",
+          "Pearltechie",
+          "Rohit27305",
+          "Sambit003",
+          "Somnath-Mishra",
+          "alihani714",
+          "atecnoco-arch",
+          "chengyixu",
+          "chintanpuggalok",
+          "dompiaskowa9c-hash",
+          "ishuu7",
+          "zhaog100"
+        ],
+        "last_attempt_at": "2026-04-23T01:14:47+00:00",
+        "last_attempt_days_ago": 242.4,
+        "assignee_count": 0,
+        "open_pr_count": 13,
+        "open_pr_urls": [
+          "https://github.com/arakoodev/EdgeChains/pull/900",
+          "https://github.com/arakoodev/EdgeChains/pull/899",
+          "https://github.com/arakoodev/EdgeChains/pull/894",
+          "https://github.com/arakoodev/EdgeChains/pull/892",
+          "https://github.com/arakoodev/EdgeChains/pull/891",
+          "https://github.com/arakoodev/EdgeChains/pull/886",
+          "https://github.com/arakoodev/EdgeChains/pull/884",
+          "https://github.com/arakoodev/EdgeChains/pull/883",
+          "https://github.com/arakoodev/EdgeChains/pull/880",
+          "https://github.com/arakoodev/EdgeChains/pull/856",
+          "https://github.com/arakoodev/EdgeChains/pull/855",
+          "https://github.com/arakoodev/EdgeChains/pull/851",
+          "https://github.com/arakoodev/EdgeChains/pull/845"
+        ],
+        "algora_confirmed": true,
+        "comment_count": 30,
+        "latest_comment_at": "2026-04-28T07:13:43+00:00"
+      },
+      "repo_pushed_at": "2026-11-27T17:17:55Z",
+      "repo_stars": 435,
+      "author_association": "CONTRIBUTOR",
+      "score": -5.0,
+      "score_breakdown": {
+        "reward": 18.0,
+        "funding_confirmed": 20.0,
+        "open_prs": -50.0,
+        "assignees": 5.0,
+        "attempts": -5.0,
+        "language": 12.0,
+        "freshness": -10.0,
+        "repo_activity": 5.0,
+        "author_trust": 0.0
+      }
+    },
+    {
+      "source": "github:algora_bot_recent",
+      "url": "https://github.com/javelin-anticheat/py-workedtask/issues/4",
+      "repo": "javelin-anticheat/py-workedtask",
+      "issue_number": 4,
+      "title": "[Feature] Add Integrity Verification (Hash of Executable/Script)",
+      "reward_usd": 100,
+      "reward_source": "label:$100",
+      "labels": [
+        "💎 Bounty",
+        "$100"
+      ],
+      "language": "C++",
+      "created_at": "2025-08-18T19:39:23Z",
+      "updated_at": "2026-12-18T12:17:07Z",
+      "body_preview": "**Title:** `[Feature] Add Integrity Verification (Hash of Executable/Script)` **Description:** Implement optional integrity checks for both implementations to detect tampering:  * C++: compute CRC32 or SHA-256 of the **running executable** and compare to a build-time constant. * Python: compute SHA-256 of the **script file** and compare to an env var (`JAVELIN_EXPECTED_SHA256`).   Acceptance Crite",
+      "competition": {
+        "attempt_count": 15,
+        "attempt_users": [
+          "Brijeshthummar02",
+          "IvanFogel",
+          "MAVRICK-1",
+          "NightVibes33",
+          "VexCode24",
+          "attaboy11",
+          "dawgrg",
+          "haradahinata",
+          "kitwongpixel",
+          "rafael81",
+          "rainlee",
+          "reguorier",
+          "writsop",
+          "yuliuyi717-ux",
+          "zhaog100"
+        ],
+        "last_attempt_at": "2026-08-25T01:35:38+00:00",
+        "last_attempt_days_ago": 118.4,
+        "assignee_count": 0,
+        "open_pr_count": 24,
+        "open_pr_urls": [
+          "https://github.com/javelin-anticheat/py-workedtask/pull/106",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/105",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/104",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/103",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/102",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/100",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/99",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/98",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/97",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/96",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/94",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/93",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/91",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/83",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/82",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/80",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/75",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/74",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/72",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/70",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/69",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/68",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/66",
+          "https://github.com/javelin-anticheat/py-workedtask/pull/65"
+        ],
+        "algora_confirmed": true,
+        "comment_count": 30,
+        "latest_comment_at": "2026-08-25T01:35:38+00:00"
+      },
+      "repo_pushed_at": "2025-08-18T19:38:14Z",
+      "repo_stars": 1,
+      "author_association": "CONTRIBUTOR",
+      "score": -25.0,
+      "score_breakdown": {
+        "reward": 35.0,
+        "funding_confirmed": 20.0,
+        "open_prs": -50.0,
+        "assignees": 5.0,
+        "attempts": -5.0,
+        "language": -5.0,
+        "freshness": -10.0,
+        "repo_activity": -15.0,
+        "author_trust": 0.0
       }
     }
   ]

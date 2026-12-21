@@ -13,6 +13,7 @@ from metaculus_bot.client import (
     FORBIDDEN_CP_KEYS,
     MetaculusClient,
     extract_sanitized_question,
+    has_existing_forecast,
     strip_community_predictions,
 )
 from metaculus_bot.forecaster import AutonomousForecaster
@@ -75,7 +76,14 @@ def verify_public(tournament_slug: str = "minibench", max_questions: int = 3) ->
         client.close()
 
 
-def run_bot(tournament_slug: str, live: bool, max_questions: int) -> int:
+def _resolve_tournaments(client: MetaculusClient, tournament_arg: str) -> list[str]:
+    raw = (tournament_arg or "auto").strip()
+    if raw.lower() == "auto":
+        return client.discover_active_bot_tournaments()
+    return [part.strip() for part in raw.split(",") if part.strip()]
+
+
+def run_bot(tournament_arg: str, live: bool, max_questions: int, force_reforecast: bool = False) -> int:
     load_dotenv(ROOT_DIR / ".env")
     token = os.getenv("METACULUS_TOKEN", "")
     client = MetaculusClient(token=token)
@@ -84,17 +92,41 @@ def run_bot(tournament_slug: str, live: bool, max_questions: int) -> int:
         openrouter_api_key=os.getenv("OPENROUTER_API_KEY", ""),
     )
     try:
-        posts = client.list_tournament_posts(tournament_slug=tournament_slug, status="open", limit=max_questions)
-        print(f"[INFO] Found {len(posts)} open posts in tournament '{tournament_slug}' (live={live}).")
-        for raw in posts[:max_questions]:
-            sq = extract_sanitized_question(raw)
-            if sq is None:
-                continue
-            print(f"[INFO] Forecasting [{sq.question_type}] #{sq.post_id}: {sq.title}")
-            result = forecaster.forecast(sq)
-            f_res = client.submit_forecast(sq.question_id, result.prediction_payload, dry_run=not live)
-            c_res = client.post_rationale_comment(sq.post_id, result.rationale_markdown, dry_run=not live)
-            print(f"[OK] Post #{sq.post_id} forecast={f_res.get('dry_run', False)} comment={c_res.get('dry_run', False)}")
+        slugs = _resolve_tournaments(client, tournament_arg)
+        print(f"[INFO] Target tournaments: {slugs} (live={live}, max_questions={max_questions}, force={force_reforecast}).")
+        forecasted_count = 0
+        for slug in slugs:
+            if forecasted_count >= max_questions:
+                break
+            posts = client.list_tournament_posts(
+                tournament_slug=slug,
+                status="open",
+                limit=max(20, max_questions * 3),
+            )
+            print(f"[INFO] Found {len(posts)} open posts in tournament '{slug}' (live={live}).")
+            for raw in posts:
+                if forecasted_count >= max_questions:
+                    break
+                post_id = int(raw.get("id") or 0)
+                if not force_reforecast and has_existing_forecast(raw):
+                    print(f"[SKIP] Post #{post_id} already forecasted by bot (0 tokens used).")
+                    continue
+                # Metaculus /api/posts/ list omits `my_forecasts`; fetch detail (0 LLM tokens)
+                # to accurately skip already-forecasted questions and get full resolution criteria.
+                raw_detail = client.get_post(post_id) if (post_id > 0 and client.token) else raw
+                if not force_reforecast and has_existing_forecast(raw_detail):
+                    print(f"[SKIP] Post #{post_id} already forecasted by bot (0 tokens used).")
+                    continue
+                sq = extract_sanitized_question(raw_detail)
+                if sq is None:
+                    continue
+                print(f"[INFO] Forecasting [{sq.question_type}] #{sq.post_id}: {sq.title}")
+                result = forecaster.forecast(sq)
+                f_res = client.submit_forecast(sq.question_id, result.prediction_payload, dry_run=not live)
+                c_res = client.post_rationale_comment(sq.post_id, result.rationale_markdown, dry_run=not live)
+                forecasted_count += 1
+                print(f"[OK] Post #{sq.post_id} forecast_dry={f_res.get('dry_run', False)} comment_dry={c_res.get('dry_run', False)}")
+        print(f"[DONE] Total new forecasts processed: {forecasted_count}")
         return 0
     finally:
         client.close()
@@ -102,18 +134,27 @@ def run_bot(tournament_slug: str, live: bool, max_questions: int) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Autonomous Metaculus AI Forecasting Bot")
-    parser.add_argument("--tournament", default=os.getenv("METACULUS_TOURNAMENT", "minibench"))
+    parser.add_argument("--tournament", default=os.getenv("METACULUS_TOURNAMENT", "auto"))
     parser.add_argument("--max-questions", type=int, default=5)
     parser.add_argument("--dry-run", action="store_true", help="Do not submit live forecasts or comments")
     parser.add_argument("--live", action="store_true", help="Submit forecasts & mandatory rationales live")
+    parser.add_argument("--force-reforecast", action="store_true", help="Ignore existing bot forecasts and re-run")
     parser.add_argument("--verify-public", action="store_true", help="Read-only public API connectivity check")
     args = parser.parse_args()
 
     if args.verify_public:
-        raise SystemExit(verify_public(tournament_slug=args.tournament, max_questions=min(args.max_questions, 5)))
+        slug = "minibench" if args.tournament == "auto" else args.tournament.split(",")[0].strip()
+        raise SystemExit(verify_public(tournament_slug=slug, max_questions=min(args.max_questions, 5)))
     if args.live and args.dry_run:
         raise SystemExit("Cannot pass both --live and --dry-run")
-    raise SystemExit(run_bot(tournament_slug=args.tournament, live=bool(args.live), max_questions=args.max_questions))
+    raise SystemExit(
+        run_bot(
+            tournament_arg=args.tournament,
+            live=bool(args.live),
+            max_questions=args.max_questions,
+            force_reforecast=bool(args.force_reforecast),
+        )
+    )
 
 
 if __name__ == "__main__":

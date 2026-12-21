@@ -54,6 +54,20 @@ def strip_community_predictions(obj: Any) -> Any:
     return obj
 
 
+def has_existing_forecast(post: dict[str, Any]) -> bool:
+    """Return True if the bot already has a latest forecast on this raw post.
+
+    MUST be called on the raw API payload *before* strip_community_predictions() removes `my_forecasts`.
+    """
+    q = post.get("question")
+    if not isinstance(q, dict):
+        return False
+    my_f = q.get("my_forecasts")
+    if not isinstance(my_f, dict):
+        return False
+    return bool(my_f.get("latest"))
+
+
 def extract_sanitized_question(post: dict[str, Any]) -> SanitizedQuestion | None:
     """Convert a raw Metaculus /api/posts/ item into a community-prediction-free object."""
     clean_post = strip_community_predictions(post)
@@ -102,10 +116,35 @@ class MetaculusClient:
         }
         if self.token:
             headers["Authorization"] = f"Token {self.token}"
-        self.client = httpx.Client(timeout=30.0, headers=headers, follow_redirects=True)
+        transport = httpx.HTTPTransport(retries=3)
+        self.client = httpx.Client(timeout=30.0, headers=headers, follow_redirects=True, transport=transport)
 
     def close(self) -> None:
         self.client.close()
+
+    def discover_active_bot_tournaments(self) -> list[str]:
+        """Auto-discover ongoing bot-eligible tournaments (plus rolling minibench)."""
+        slugs = ["minibench"]
+        try:
+            resp = self.client.get(f"{self.base_url}/projects/tournaments/")
+            resp.raise_for_status()
+            data = resp.json()
+            items = data if isinstance(data, list) else data.get("results", [])
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                if item.get("is_ongoing") is not True:
+                    continue
+                if item.get("bot_leaderboard_status") not in {"bots_only", "include"}:
+                    continue
+                key = str(item.get("slug") or item.get("id") or "").strip()
+                if key and key not in slugs:
+                    slugs.append(key)
+        except Exception as exc:
+            print(f"[WARN] Tournament discovery fallback used: {exc}")
+            if "fall-futureeval-2026" not in slugs:
+                slugs.append("fall-futureeval-2026")
+        return slugs
 
     def list_tournament_posts(
         self,
@@ -146,7 +185,12 @@ class MetaculusClient:
 
         Defaults to dry_run=True so accidental live submissions cannot occur during testing.
         """
-        body: dict[str, Any] = {"question": question_id, **prediction_payload}
+        body: dict[str, Any] = {
+            "question": question_id,
+            "probability_yes": prediction_payload.get("probability_yes"),
+            "probability_yes_per_category": prediction_payload.get("probability_yes_per_category"),
+            "continuous_cdf": prediction_payload.get("continuous_cdf"),
+        }
         if dry_run:
             return {"dry_run": True, "endpoint": "/questions/forecast/", "payload": body}
         if not self.token:

@@ -63,6 +63,7 @@ class AutonomousForecaster:
         ).strip()
         self.gemini_model = gemini_model
         self.openrouter_model = openrouter_model
+        self._search_grounding_available = True
 
     def _build_prompt(self, q: SanitizedQuestion, research_notes: str = "") -> str:
         today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -123,28 +124,43 @@ Finish with a single fenced ```json block matching:
         from google.genai import types
 
         client = genai.Client(api_key=self.gemini_api_key)
-        config_kwargs: dict[str, Any] = {"temperature": 0.3}
-        if use_search:
-            config_kwargs["tools"] = [types.Tool(google_search=types.GoogleSearch())]
         candidates = [self.gemini_model]
         for fallback in ("gemini-3.5-flash", "gemini-3.8-flash"):
             if fallback not in candidates:
                 candidates.append(fallback)
         last_exc: Exception | None = None
         for model_name in candidates:
-            try:
-                resp = client.models.generate_content(
-                    model=model_name,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(**config_kwargs),
-                )
-                return resp.text or ""
-            except Exception as exc:
-                last_exc = exc
-                err_text = str(exc)
-                if any(tok in err_text for tok in ("404", "NOT_FOUND", "503", "UNAVAILABLE", "DEADLINE_EXCEEDED", "timeout")):
-                    continue
-                raise
+            attempt_search = use_search and self._search_grounding_available
+            while True:
+                config_kwargs: dict[str, Any] = {"temperature": 0.3}
+                if attempt_search:
+                    config_kwargs["tools"] = [types.Tool(google_search=types.GoogleSearch())]
+                try:
+                    resp = client.models.generate_content(
+                        model=model_name,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(**config_kwargs),
+                    )
+                    return resp.text or ""
+                except Exception as exc:
+                    last_exc = exc
+                    err_text = str(exc)
+                    # Free-tier keys often have 0 quota for Google Search grounding (429/403).
+                    # Fall back cleanly to non-grounded reasoning on the same model.
+                    if attempt_search and any(
+                        tok in err_text
+                        for tok in ("429", "RESOURCE_EXHAUSTED", "PERMISSION_DENIED", "403")
+                    ):
+                        print("[INFO] Google Search grounding unavailable on current tier; switching to zero-cost reasoning mode.")
+                        self._search_grounding_available = False
+                        attempt_search = False
+                        continue
+                    if any(
+                        tok in err_text
+                        for tok in ("404", "NOT_FOUND", "503", "UNAVAILABLE", "DEADLINE_EXCEEDED", "timeout")
+                    ):
+                        break
+                    raise
         assert last_exc is not None
         raise last_exc
 
@@ -177,14 +193,15 @@ Finish with a single fenced ```json block matching:
         models_used: list[str] = []
 
         if self.gemini_api_key:
-            research_prompt = (
-                f"Gather concise, up-to-date factual evidence (dates, official stats, news) relevant to resolving:\n"
-                f"Question: {q.title}\nResolution criteria: {q.resolution_criteria[:1000]}\n"
-                f"Provide bullet points with dates and sources."
-            )
-            research_notes = self._call_gemini(research_prompt, use_search=True)
+            if self._search_grounding_available:
+                research_prompt = (
+                    f"Gather concise, up-to-date factual evidence (dates, official stats, news) relevant to resolving:\n"
+                    f"Question: {q.title}\nResolution criteria: {q.resolution_criteria[:1000]}\n"
+                    f"Provide bullet points with dates and sources."
+                )
+                research_notes = self._call_gemini(research_prompt, use_search=True)
             prompt = self._build_prompt(q, research_notes=research_notes)
-            out1 = self._call_gemini(prompt, use_search=True)
+            out1 = self._call_gemini(prompt, use_search=self._search_grounding_available)
             parsed_outputs.append(_extract_json_block(out1))
             models_used.append(f"gemini:{self.gemini_model}")
         else:

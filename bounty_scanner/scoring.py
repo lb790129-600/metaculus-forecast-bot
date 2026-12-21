@@ -65,6 +65,7 @@ class BountyCandidate:
     competition: CompetitionStats = field(default_factory=CompetitionStats)
     repo_pushed_at: str | None = None
     repo_stars: int | None = None
+    author_association: str | None = None
     score: float = 0.0
     score_breakdown: dict[str, float] = field(default_factory=dict)
 
@@ -304,6 +305,15 @@ def score_bounty(candidate: BountyCandidate, now: datetime | None = None) -> flo
             breakdown["repo_activity"] = 5.0
         elif pushed_days > 180:
             breakdown["repo_activity"] = -15.0
+
+    # 6. Author trust (prioritize maintainer-posted bounties, penalize external AI proposals)
+    assoc = (candidate.author_association or "").upper()
+    if assoc in {"OWNER", "MEMBER", "COLLABORATOR"}:
+        breakdown["author_trust"] = 25.0
+    elif "proposal" in candidate.title.lower():
+        breakdown["author_trust"] = -30.0
+    else:
+        breakdown["author_trust"] = 0.0
 
     total = round(sum(breakdown.values()), 1)
     candidate.score = total

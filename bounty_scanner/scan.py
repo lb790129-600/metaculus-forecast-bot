@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import time
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -63,12 +64,14 @@ SPAM_REPO_SUBSTRINGS = (
     "radar-digest",
     "securebananalabs/bug-bounty",
     "unsafelabs/bounty-hunters",
+    "alfrexo95/bounty-bot",
 )
 
 GITHUB_SEARCH_QUERIES = [
     ("algora_bot_low_comp", "commenter:algora-pbc[bot] state:open is:issue sort:created-desc comments:<20"),
     ("algora_bot_recent", "commenter:algora-pbc[bot] state:open is:issue sort:updated-desc"),
     ("tenstorrent_bounty", "repo:tenstorrent/tt-metal label:bounty state:open"),
+    ("cardano_devx", "repo:alwaystrueio/devx-bounties state:open is:issue"),
 ]
 
 
@@ -106,7 +109,21 @@ def _write_cache(key: str, data: Any) -> None:
 class BountyScanner:
     def __init__(self, github_token: str | None = None, github_username: str = "lb790129-600") -> None:
         self.github_username = github_username
-        self.github_token = (github_token or "").strip()
+        token_val = (github_token or "").strip()
+        if not token_val:
+            try:
+                res = subprocess.run(
+                    ["/opt/homebrew/bin/gh", "auth", "token"],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                    timeout=5,
+                )
+                if res.returncode == 0:
+                    token_val = res.stdout.strip()
+            except (OSError, subprocess.SubprocessError):
+                pass
+        self.github_token = token_val
         self.gh_headers: dict[str, str] = {
             "Accept": "application/vnd.github+json",
             "User-Agent": "money-engine-scanner/1.0",
@@ -119,7 +136,8 @@ class BountyScanner:
             "Accept": "application/json, text/html;q=0.9",
             "User-Agent": "money-engine-scanner/1.0",
         }
-        self.client = httpx.Client(timeout=20.0, follow_redirects=True)
+        transport = httpx.HTTPTransport(retries=3)
+        self.client = httpx.Client(timeout=20.0, follow_redirects=True, transport=transport)
         self.gh_calls = 0
         self.rate_limit_remaining: int | None = None
 
@@ -389,6 +407,7 @@ class BountyScanner:
             created_at=str(item.get("created_at") or task.get("created_at") or "") or None,
             updated_at=str(item.get("updated_at") or task.get("updated_at") or "") or None,
             body_preview=body[:400].replace("\r\n", " ").replace("\n", " "),
+            author_association=str(item.get("author_association") or "") or None,
             competition=CompetitionStats(algora_confirmed=True),
         )
 
@@ -413,6 +432,7 @@ class BountyScanner:
             created_at=item.get("created_at"),
             updated_at=item.get("updated_at"),
             body_preview=body[:400].replace("\r\n", " ").replace("\n", " "),
+            author_association=str(item.get("author_association") or "") or None,
             competition=CompetitionStats(
                 assignee_count=len(item.get("assignees") or []),
                 comment_count=int(item.get("comments") or 0),
@@ -485,10 +505,30 @@ class BountyScanner:
         repo_prs_cache: dict[str, list[dict[str, Any]]] = {}
 
         print(f"[INFO] Deep-inspecting top {len(to_inspect)} candidates (remaining GH quota: {self.rate_limit_remaining})")
+        closed_filtered = 0
+        closed_urls: set[str] = set()
         for cand in to_inspect:
             if self.rate_limit_remaining is not None and self.rate_limit_remaining <= 5:
                 print("[WARN] Stopping deep inspection to preserve GitHub rate limit.")
                 break
+
+            # Verify live open status for Opire-sourced items (catches renamed/closed ghosts)
+            if cand.source == "opire_api":
+                issue_obj = self._gh_get(f"https://api.github.com/repos/{cand.repo}/issues/{cand.issue_number}")
+                if isinstance(issue_obj, dict):
+                    if issue_obj.get("state") != "open":
+                        print(f"[FILTER] Dropping closed Opire issue: {cand.repo}#{cand.issue_number}")
+                        closed_urls.add(cand.url)
+                        closed_filtered += 1
+                        continue
+                    if not cand.author_association:
+                        cand.author_association = str(issue_obj.get("author_association") or "") or None
+                    html_url = str(issue_obj.get("html_url") or "")
+                    if html_url and html_url != cand.url:
+                        cand.url = html_url
+                        new_repo = self._repo_from_issue_url(html_url)
+                        if new_repo:
+                            cand.repo = new_repo
 
             if cand.repo not in repo_meta_cache:
                 meta = self._gh_get(f"https://api.github.com/repos/{cand.repo}")
@@ -532,6 +572,8 @@ class BountyScanner:
             cand.competition = comp
             score_bounty(cand)
 
+        if closed_urls:
+            candidates = [c for c in candidates if c.url not in closed_urls]
         candidates.sort(key=lambda c: (c.score, c.reward_usd or 0), reverse=True)
 
         summary = {
@@ -543,6 +585,7 @@ class BountyScanner:
                 "algora_orgs": algora_org_stats,
                 "github_search": gh_stats,
                 "spam_repos_filtered": spam_filtered,
+                "closed_opire_filtered": closed_filtered,
                 "total_unique_candidates": len(candidates),
                 "deep_inspected": len(to_inspect),
                 "github_api_calls": self.gh_calls,

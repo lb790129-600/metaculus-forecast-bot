@@ -1,24 +1,24 @@
 # 代码悬赏扫描报告（2026-12-21）
 
 - GitHub 账号：`lb790129-600`（存在：True，公开仓库：0）
-- 唯一候选总数：83（深度核验前 15 条）
-- GitHub API 调用次数：17（剩余配额：5）
-- 高竞争（≥2 个 open PR）数量：0
+- 唯一候选总数：41（深度核验前 15 条）
+- GitHub API 调用次数：29（剩余配额：4978）
+- 高竞争（≥2 个 open PR）数量：2
 
 | 排名 | 评分 | 奖金(USD) | 语言 | Open PR | Attempt | 确认方式 | 项目 / Issue |
 |---|---|---|---|---|---|---|---|
-| 1 | 104.0 | $900 | TypeScript | 0 | 9 | Algora✓ | [UnsafeLabs/Bounty-Hunters#920: [ Crypto ] Fix cross-chain replay attack in CrossChainBridge](https://github.com/UnsafeLabs/Bounty-Hunters/issues/920) |
-| 2 | 104.0 | $600 | TypeScript | 0 | 14 | Algora✓ | [UnsafeLabs/Bounty-Hunters#918: [ Crypto ] Fix first-depositor price manipulation in Liquidi](https://github.com/UnsafeLabs/Bounty-Hunters/issues/918) |
-| 3 | 104.0 | $550 | TypeScript | 0 | 13 | Algora✓ | [UnsafeLabs/Bounty-Hunters#914: [ Crypto ] Fix phantom reward accrual after period expiry in](https://github.com/UnsafeLabs/Bounty-Hunters/issues/914) |
-| 4 | 97.0 | $400 | TypeScript | 0 | 13 | Algora✓ | [UnsafeLabs/Bounty-Hunters#822: [ T3 Code ] Fix SSH askpass script leaking password via inse](https://github.com/UnsafeLabs/Bounty-Hunters/issues/822) |
-| 5 | 97.0 | $380 | TypeScript | 0 | 10 | Algora✓ | [UnsafeLabs/Bounty-Hunters#856: [ T3 Code ] Add sliding window metrics aggregation with Effe](https://github.com/UnsafeLabs/Bounty-Hunters/issues/856) |
-| 6 | 97.0 | $350 | TypeScript | 0 | 4 | Algora✓ | [UnsafeLabs/Bounty-Hunters#838: [ T3 Code ] Add checkpoint snapshot pruning with retention p](https://github.com/UnsafeLabs/Bounty-Hunters/issues/838) |
-| 7 | 97.0 | $300 | TypeScript | 0 | 5 | Algora✓ | [UnsafeLabs/Bounty-Hunters#826: [ T3 Code ] Add IPC message queuing for backend disconnect r](https://github.com/UnsafeLabs/Bounty-Hunters/issues/826) |
-| 8 | 97.0 | $280 | TypeScript | 0 | 5 | Algora✓ | [UnsafeLabs/Bounty-Hunters#844: [ T3 Code ] Add Tailscale peer diagnostics with latency grap](https://github.com/UnsafeLabs/Bounty-Hunters/issues/844) |
-| 9 | 92.0 | $250 | - | 0 | 0 | label:$250 | [UnsafeLabs/Bounty-Hunters#820: [ T3 Code ] Add backend health monitoring and auto-restart t](https://github.com/UnsafeLabs/Bounty-Hunters/issues/820) |
-| 10 | 92.0 | $250 | - | 0 | 0 | label:$250 | [UnsafeLabs/Bounty-Hunters#919: [ Crypto ] Fix zero-fee flash loans and add pool drainage pr](https://github.com/UnsafeLabs/Bounty-Hunters/issues/919) |
-| 11 | 92.0 | $230 | - | 0 | 0 | label:$230 | [UnsafeLabs/Bounty-Hunters#851: [ T3 Code ] Add deferred command scheduler with Effect.Sched](https://github.com/UnsafeLabs/Bounty-Hunters/issues/851) |
-| 12 | 92.0 | $220 | - | 0 | 0 | label:$220 | [UnsafeLabs/Bounty-Hunters#832: [ T3 Code ] Add SSH tunnel keepalive and automatic reconnect](https://github.com/UnsafeLabs/Bounty-Hunters/issues/832) |
-| 13 | 92.0 | $200 | - | 0 | 0 | label:$200 | [UnsafeLabs/Bounty-Hunters#804: [ FastAPI ] Add FastAPITestClient with auth helpers and WebS](https://github.com/UnsafeLabs/Bounty-Hunters/issues/804) |
-| 14 | 92.0 | $190 | - | 0 | 0 | label:$190 | [UnsafeLabs/Bounty-Hunters#841: [ T3 Code ] Add request body size limiting with per-route ov](https://github.com/UnsafeLabs/Bounty-Hunters/issues/841) |
-| 15 | 92.0 | $180 | - | 0 | 0 | label:$180 | [UnsafeLabs/Bounty-Hunters#825: [ T3 Code ] Add runtime validation for provider configuratio](https://github.com/UnsafeLabs/Bounty-Hunters/issues/825) |
+| 1 | 114.0 | $475 | - | 0 | 0 | body | [alwaystrueio/devx-bounties#5: [Bounty] Make the installer-recipe gate retry transient fail](https://github.com/alwaystrueio/devx-bounties/issues/5) |
+| 2 | 114.0 | $475 | - | 0 | 0 | body | [alwaystrueio/devx-bounties#3: [Bounty] Reject a Kupo-only Evolution scaffold unless a comp](https://github.com/alwaystrueio/devx-bounties/issues/3) |
+| 3 | 101.0 | $100 | Python | 0 | 0 | title | [tenstorrent/tt-metal#64732: [Bounty $100] Sharded `ttnn.transpose(x, -2, -1)` and `ttnn.](https://github.com/tenstorrent/tt-metal/issues/64732) |
+| 4 | 89.0 | 待核实 | - | 0 | 0 | none | [alwaystrueio/devx-bounties#12: [Bounty] Add a runnable Mocktail example for validators that](https://github.com/alwaystrueio/devx-bounties/issues/12) |
+| 5 | 89.0 | 待核实 | - | 0 | 0 | none | [alwaystrueio/devx-bounties#10: [Bounty] Add regression coverage for faucet top-ups under CI](https://github.com/alwaystrueio/devx-bounties/issues/10) |
+| 6 | 89.0 | 待核实 | - | 0 | 0 | none | [alwaystrueio/devx-bounties#9: [Bounty] Add chained transaction validation - Cquisitor](https://github.com/alwaystrueio/devx-bounties/issues/9) |
+| 7 | 81.0 | $2000 | Python | 0 | 1 | title | [tenstorrent/tt-metal#65437: [Bounty $2,000] Restore OpenVLA execution and action correct](https://github.com/tenstorrent/tt-metal/issues/65437) |
+| 8 | 64.0 | $42 | Rust | 0 | 0 | opire_api | [radumarias/rencfs#3: research implementation for Windows](https://github.com/radumarias/rencfs/issues/3) |
+| 9 | 54.0 | 待核实 | - | 0 | 0 | none | [outerbase/starbasedb#71: Improve test coverage with Vitest](https://github.com/outerbase/starbasedb/issues/71) |
+| 10 | 54.0 | 待核实 | - | 0 | 0 | none | [zio/izumi-reflect#350: Granular complile-time caches for Scala 2 and 3](https://github.com/zio/izumi-reflect/issues/350) |
+| 11 | 54.0 | 待核实 | - | 0 | 0 | none | [tryabby/abby#68: Vue Integration](https://github.com/tryabby/abby/issues/68) |
+| 12 | 54.0 | 待核实 | - | 0 | 0 | none | [highlight/highlight#8032: document sveltekit backend instrumentation](https://github.com/highlight/highlight/issues/8032) |
+| 13 | 54.0 | 待核实 | - | 0 | 0 | none | [highlight/highlight#4225: Support PHP (Laravel+Symphony) among our SDKs](https://github.com/highlight/highlight/issues/4225) |
+| 14 | 54.0 | 待核实 | - | 0 | 0 | none | [AI-Northstar-Tech/vector-io#74: Add Support for Weaviate](https://github.com/AI-Northstar-Tech/vector-io/issues/74) |
+| 15 | 54.0 | 待核实 | - | 0 | 0 | none | [zio/zio#8861: Create Loom-friendly concurrent weak set (FiberSet)](https://github.com/zio/zio/issues/8861) |

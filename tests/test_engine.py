@@ -23,6 +23,7 @@ from metaculus_bot.calibration import (
 from metaculus_bot.client import (
     FORBIDDEN_CP_KEYS,
     extract_sanitized_question,
+    has_existing_forecast,
     strip_community_predictions,
 )
 from metaculus_bot.forecaster import _extract_json_block
@@ -172,6 +173,38 @@ def test_extract_json_block() -> None:
 def test_spam_and_honeypot_filter() -> None:
     assert BountyScanner._is_spam_repo("UnsafeLabs/Bounty-Hunters") is True
     assert BountyScanner._is_spam_repo("zhangjiayang6835-cyber/bounty-plaza") is True
+    assert BountyScanner._is_spam_repo("alfrexo95/bounty-bot") is True
     assert BountyScanner._is_spam_repo("tenstorrent/tt-metal") is False
     assert BountyScanner._is_spam_repo("agent402-dev/agent402-toolkit") is False
+
+
+def test_has_existing_forecast_and_author_trust() -> None:
+    raw_new = {"id": 1, "question": {"id": 10, "my_forecasts": {"latest": None}}}
+    raw_done = {"id": 2, "question": {"id": 20, "my_forecasts": {"latest": {"centers": [0.55]}}}}
+    assert has_existing_forecast(raw_new) is False
+    assert has_existing_forecast(raw_done) is True
+
+    now = datetime(2026, 12, 21, 8, 0, 0, tzinfo=timezone.utc)
+    c_owner = BountyCandidate(
+        source="github:test",
+        url="https://github.com/org/repo/issues/1",
+        repo="org/repo",
+        issue_number=1,
+        title="[Bounty] Real task",
+        reward_usd=100,
+        reward_source="title",
+        author_association="OWNER",
+    )
+    c_proposal = BountyCandidate(
+        source="github:test",
+        url="https://github.com/org/repo/issues/2",
+        repo="org/repo",
+        issue_number=2,
+        title="Proposal: do something for $100",
+        reward_usd=100,
+        reward_source="title",
+        author_association="NONE",
+    )
+    assert score_bounty(c_owner, now=now) > score_bounty(c_proposal, now=now) + 40
+
 
