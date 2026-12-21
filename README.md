@@ -1,17 +1,38 @@
-# money-engine
+# metaculus-forecast-bot
 
-Two-track legal earning engine for `lb790129-600`:
+Autonomous forecasting bot for **Metaculus FutureEval / AI Forecasting Benchmark** tournaments, paired with an open-source bounty scanner & evaluator.
 
-1. **Track A (`bounty_scanner/`)**: Read-only GitHub & Algora open bounty scanner, competition analyzer, and reward evaluator.
-2. **Track B (`metaculus_bot/`)**: Autonomous Metaculus AI Forecasting Benchmark / MiniBench bot with strict tournament-rule compliance (strips community predictions before reasoning, requires rationale comment, supports Gemini Search Grounding + optional OpenRouter ensemble, scheduled via GitHub Actions).
+## Architecture
 
-## Quick Start
+### 1. Autonomous Metaculus Forecasting Bot (`metaculus_bot/`)
+- **Multi-Tournament Auto-Discovery**: Automatically detects ongoing bot-eligible tournaments (`bots_only` / `include`) plus rolling `minibench` cycles via the Metaculus API.
+- **Strict Tournament Rule Compliance**:
+  - Recursively strips `aggregations`, `community_prediction`, `metaculus_prediction`, `my_forecasts`, `nr_forecasters`, and `forecasts_count` *before* any question enters the LLM prompt.
+  - Posts a mandatory structured rationale comment alongside every live forecast.
+  - Runs 100% autonomously on GitHub Actions (`cron: "*/30 * * * *"`).
+- **Calibration & Distribution Math (`calibration.py`)**:
+  - Binary questions: log-odds pooling + median blend with base-rate shrinkage and tail clamping to protect log score.
+  - Multiple-choice questions: post-normalization floor enforcement summing cleanly to `1.000000`.
+  - Numeric / date questions: strictly monotonic 201-point CDF respecting Metaculus open/closed boundary rules and log scaling (`zero_point`).
+- **Token-Saver Deduplication & Resilience**:
+  - Queries question detail payloads (0 LLM tokens) to skip already-forecasted posts accurately.
+  - Polite request pacing with exponential backoff on HTTP `429`.
+  - Supports **Gemini** (`google-genai` SDK with Search Grounding when available, automatic zero-cost fallback on free-tier keys) and optional **OpenRouter** multi-model ensembling.
+
+### 2. Read-Only Bounty Scanner (`bounty_scanner/`)
+- Scans live public bounty sources (GitHub Search API + Opire API).
+- Filters out aggregator mirrors, known AI-bot honeypots, closed/renamed Opire ghosts, and external unsolicited proposals.
+- Ranks maintainer-posted, low-competition opportunities by reward, freshness, language fit, and open PR contention.
+
+## Local Usage
 
 ```bash
-cd /Users/luban/.gemini/antigravity/scratch/money-engine
-/opt/homebrew/bin/uv run pytest
-/opt/homebrew/bin/uv run python -m bounty_scanner.scan
-/opt/homebrew/bin/uv run python -m metaculus_bot.main --verify-public
+uv sync
+uv run pytest -v
+uv run python -m metaculus_bot.main --verify-public
+uv run python -m bounty_scanner.scan
 ```
 
-Never commit `.env` or share secrets in chat.
+## Security
+
+Secrets (`METACULUS_TOKEN`, `GEMINI_API_KEY`, optional `OPENROUTER_API_KEY` / `GITHUB_TOKEN`) are stored exclusively in local `.env` (gitignored, `chmod 600`) and encrypted GitHub Actions Secrets. Never commit credentials.

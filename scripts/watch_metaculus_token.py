@@ -24,7 +24,7 @@ from dotenv import dotenv_values, set_key
 ROOT_DIR = Path(__file__).resolve().parent.parent
 ENV_PATH = ROOT_DIR / ".env"
 GH_BIN = "/opt/homebrew/bin/gh"
-REPO = "lb790129-600/-"
+REPO = "lb790129-600/metaculus-forecast-bot"
 WORKFLOW_FILE = "forecast_bot.yml"
 TOKEN_PATTERN = re.compile(r"^[A-Za-z0-9._-]{20,80}$")
 TIMEOUT_SECONDS = 180
