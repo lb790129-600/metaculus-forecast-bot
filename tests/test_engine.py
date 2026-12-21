@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 
 import pytest
 
+from bounty_scanner.radar import is_actionable_alert
 from bounty_scanner.scan import BountyScanner
 from bounty_scanner.scoring import (
     BountyCandidate,
@@ -24,9 +25,11 @@ from metaculus_bot.client import (
     FORBIDDEN_CP_KEYS,
     extract_sanitized_question,
     has_existing_forecast,
+    should_skip_forecast,
     strip_community_predictions,
 )
 from metaculus_bot.forecaster import _extract_json_block
+from metaculus_bot.research import build_search_queries, parse_google_news_rss
 
 
 def test_parse_reward_usd_variants() -> None:
@@ -206,5 +209,77 @@ def test_has_existing_forecast_and_author_trust() -> None:
         author_association="NONE",
     )
     assert score_bounty(c_owner, now=now) > score_bounty(c_proposal, now=now) + 40
+
+
+def test_build_search_queries_and_rss_parse() -> None:
+    qs = build_search_queries("How many additional US states will enact bans on cultivated meat before July 2027?")
+    assert len(qs) >= 1
+    assert "cultivated" in qs[0].lower()
+    assert "meat" in qs[0].lower()
+
+    sample_xml = """<?xml version="1.0" encoding="UTF-8"?>
+    <rss version="2.0"><channel>
+      <item>
+        <title>USDA urges states to review cultivated meat rules - Food Dive</title>
+        <pubDate>Tue, 15 Dec 2026 14:51:10 GMT</pubDate>
+        <source>Food Dive</source>
+      </item>
+      <item>
+        <title>Lab-grown meat update</title>
+        <pubDate>Thu, 17 Dec 2026 05:04:04 GMT</pubDate>
+      </item>
+    </channel></rss>"""
+    parsed = parse_google_news_rss(sample_xml, max_items=5)
+    assert len(parsed) == 2
+    assert parsed[0]["source"] == "Food Dive"
+    assert "cultivated meat" in parsed[0]["title"].lower()
+
+
+def test_should_skip_forecast_rolling_refresh() -> None:
+    now_ts = 1_800_000_000.0
+    far_close = datetime.fromtimestamp(now_ts + 30 * 86400, tz=timezone.utc).isoformat()
+    soon_close = datetime.fromtimestamp(now_ts + 3 * 86400, tz=timezone.utc).isoformat()
+
+    p_fresh = {
+        "id": 1,
+        "question": {
+            "scheduled_close_time": far_close,
+            "my_forecasts": {"latest": {"start_time": now_ts - 1.0 * 86400}},
+        },
+    }
+    p_stale = {
+        "id": 2,
+        "question": {
+            "scheduled_close_time": far_close,
+            "my_forecasts": {"latest": {"start_time": now_ts - 8.0 * 86400}},
+        },
+    }
+    p_closing_soon = {
+        "id": 3,
+        "question": {
+            "scheduled_close_time": soon_close,
+            "my_forecasts": {"latest": {"start_time": now_ts - 2.5 * 86400}},
+        },
+    }
+    assert should_skip_forecast(p_fresh, now_ts=now_ts)[0] is True
+    assert should_skip_forecast(p_stale, now_ts=now_ts)[0] is False
+    assert should_skip_forecast(p_closing_soon, now_ts=now_ts)[0] is False
+
+    # Radar filter sanity check
+    assert is_actionable_alert({
+        "reward_usd": 200,
+        "author_association": "OWNER",
+        "source": "github:test",
+        "body_preview": "Real funded fix",
+        "competition": {"open_pr_count": 0, "assignee_count": 0, "attempt_count": 0},
+    }) is True
+    assert is_actionable_alert({
+        "reward_usd": 200,
+        "author_association": "OWNER",
+        "source": "github:test",
+        "body_preview": "Proposed bounty ... _No response_",
+        "competition": {"open_pr_count": 0, "assignee_count": 0, "attempt_count": 0},
+    }) is False
+
 
 

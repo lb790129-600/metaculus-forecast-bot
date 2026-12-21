@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from typing import Any
 
 import httpx
@@ -67,6 +68,55 @@ def has_existing_forecast(post: dict[str, Any]) -> bool:
     if not isinstance(my_f, dict):
         return False
     return bool(my_f.get("latest"))
+
+
+def _parse_iso_ts(raw_ts: Any) -> float | None:
+    if not raw_ts or not isinstance(raw_ts, str):
+        return None
+    try:
+        return datetime.fromisoformat(raw_ts.replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
+def should_skip_forecast(
+    post: dict[str, Any],
+    now_ts: float | None = None,
+    refresh_days: float = 7.0,
+    closing_soon_refresh_days: float = 2.0,
+) -> tuple[bool, str]:
+    """Return (should_skip, reason) for rolling time-decay forecast refreshes.
+
+    - Fresh forecasts (< 7 days old, or < 2 days when question closes within 5 days) are skipped (0 tokens).
+    - Stale forecasts are refreshed so the bot adapts to breaking news and improves time-averaged score.
+    """
+    q = post.get("question")
+    if not isinstance(q, dict):
+        return False, "no_question_object"
+    my_f = q.get("my_forecasts")
+    latest = my_f.get("latest") if isinstance(my_f, dict) else None
+    if not latest or not isinstance(latest, dict):
+        return False, "no_existing_forecast"
+
+    start_raw = latest.get("start_time")
+    try:
+        start_ts = float(start_raw)
+    except (TypeError, ValueError):
+        return True, "existing_forecast_unknown_age"
+
+    now = now_ts if now_ts is not None else time.time()
+    age_days = max(0.0, (now - start_ts) / 86400.0)
+
+    threshold = refresh_days
+    close_ts = _parse_iso_ts(q.get("scheduled_close_time") or post.get("scheduled_close_time"))
+    if close_ts is not None:
+        days_to_close = (close_ts - now) / 86400.0
+        if 0.0 < days_to_close <= 5.0:
+            threshold = closing_soon_refresh_days
+
+    if age_days < threshold:
+        return True, f"fresh_{age_days:.1f}d"
+    return False, f"stale_{age_days:.1f}d_refresh"
 
 
 def extract_sanitized_question(post: dict[str, Any]) -> SanitizedQuestion | None:

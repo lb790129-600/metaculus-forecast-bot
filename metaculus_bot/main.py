@@ -14,7 +14,7 @@ from metaculus_bot.client import (
     FORBIDDEN_CP_KEYS,
     MetaculusClient,
     extract_sanitized_question,
-    has_existing_forecast,
+    should_skip_forecast,
     strip_community_predictions,
 )
 from metaculus_bot.forecaster import AutonomousForecaster
@@ -109,19 +109,24 @@ def run_bot(tournament_arg: str, live: bool, max_questions: int, force_reforecas
                 if forecasted_count >= max_questions:
                     break
                 post_id = int(raw.get("id") or 0)
-                if not force_reforecast and has_existing_forecast(raw):
-                    print(f"[SKIP] Post #{post_id} already forecasted by bot (0 tokens used).")
-                    continue
+                if not force_reforecast:
+                    skip_raw, reason_raw = should_skip_forecast(raw)
+                    if skip_raw:
+                        print(f"[SKIP] Post #{post_id} ({reason_raw}, 0 tokens used).")
+                        continue
                 # Metaculus /api/posts/ list omits `my_forecasts`; fetch detail (0 LLM tokens)
-                # to accurately skip already-forecasted questions and get full resolution criteria.
+                # to accurately apply rolling 7d/2d refresh and get full resolution criteria.
                 if post_id > 0 and client.token:
                     time.sleep(1.2)
                     raw_detail = client.get_post(post_id)
                 else:
                     raw_detail = raw
-                if not force_reforecast and has_existing_forecast(raw_detail):
-                    print(f"[SKIP] Post #{post_id} already forecasted by bot (0 tokens used).")
-                    continue
+                if not force_reforecast:
+                    skip_det, reason_det = should_skip_forecast(raw_detail)
+                    if skip_det:
+                        print(f"[SKIP] Post #{post_id} ({reason_det}, 0 tokens used).")
+                        continue
+                    print(f"[REFRESH/NEW] Post #{post_id} ({reason_det})")
                 sq = extract_sanitized_question(raw_detail)
                 if sq is None:
                     continue

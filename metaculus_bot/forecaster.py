@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
@@ -18,6 +19,7 @@ from metaculus_bot.calibration import (
     normalize_multiple_choice,
 )
 from metaculus_bot.client import SanitizedQuestion
+from metaculus_bot.research import gather_free_research
 
 
 @dataclass
@@ -55,6 +57,7 @@ class AutonomousForecaster:
         gemini_api_key: str | None = None,
         openrouter_api_key: str | None = None,
         gemini_model: str = "gemini-3.5-flash-lite",
+        secondary_gemini_model: str = "gemini-3.1-flash-lite",
         openrouter_model: str = "anthropic/claude-sonnet-4",
     ) -> None:
         self.gemini_api_key = (gemini_api_key if gemini_api_key is not None else os.getenv("GEMINI_API_KEY", "")).strip()
@@ -62,10 +65,16 @@ class AutonomousForecaster:
             openrouter_api_key if openrouter_api_key is not None else os.getenv("OPENROUTER_API_KEY", "")
         ).strip()
         self.gemini_model = gemini_model
+        self.secondary_gemini_model = secondary_gemini_model
         self.openrouter_model = openrouter_model
         self._search_grounding_available = True
 
-    def _build_prompt(self, q: SanitizedQuestion, research_notes: str = "") -> str:
+    def _build_prompt(
+        self,
+        q: SanitizedQuestion,
+        research_notes: str = "",
+        role_instruction: str = "",
+    ) -> str:
         today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         extra_spec = ""
         json_schema = ""
@@ -86,10 +95,11 @@ class AutonomousForecaster:
             json_schema = '{"percentiles": {"10": 0.0, "25": 0.0, "50": 0.0, "75": 0.0, "90": 0.0}, "key_factors": ["..."], "rationale": "..."}'
 
         research_section = f"\n## Latest Research Notes\n{research_notes}\n" if research_notes else ""
+        role_section = f"\n## Your Specific Analytical Lens\n{role_instruction}\n" if role_instruction else ""
         return f"""You are an autonomous superforecaster competing in a Metaculus AI Benchmark tournament.
 Today's date (UTC): {today}.
 Do NOT rely on or guess any Metaculus community prediction. Reason strictly from first principles and verifiable facts.
-
+{role_section}
 ## Question ({q.question_type})
 Title: {q.title}
 Scheduled close: {q.scheduled_close_time}
@@ -117,22 +127,29 @@ Finish with a single fenced ```json block matching:
 ```
 """
 
-    def _call_gemini(self, prompt: str, use_search: bool = True) -> str:
+    def _call_gemini(
+        self,
+        prompt: str,
+        use_search: bool = True,
+        preferred_model: str | None = None,
+        temperature: float = 0.3,
+    ) -> tuple[str, str]:
         if not self.gemini_api_key:
             raise RuntimeError("GEMINI_API_KEY is not configured")
         from google import genai
         from google.genai import types
 
         client = genai.Client(api_key=self.gemini_api_key)
-        candidates = [self.gemini_model]
-        for fallback in ("gemini-3.5-flash", "gemini-3.8-flash"):
+        primary = preferred_model or self.gemini_model
+        candidates = [primary]
+        for fallback in (self.gemini_model, "gemini-3.5-flash", "gemini-3.8-flash"):
             if fallback not in candidates:
                 candidates.append(fallback)
         last_exc: Exception | None = None
         for model_name in candidates:
             attempt_search = use_search and self._search_grounding_available
             while True:
-                config_kwargs: dict[str, Any] = {"temperature": 0.3}
+                config_kwargs: dict[str, Any] = {"temperature": temperature}
                 if attempt_search:
                     config_kwargs["tools"] = [types.Tool(google_search=types.GoogleSearch())]
                 try:
@@ -141,7 +158,7 @@ Finish with a single fenced ```json block matching:
                         contents=prompt,
                         config=types.GenerateContentConfig(**config_kwargs),
                     )
-                    return resp.text or ""
+                    return (resp.text or ""), model_name
                 except Exception as exc:
                     last_exc = exc
                     err_text = str(exc)
@@ -188,24 +205,51 @@ Finish with a single fenced ```json block matching:
         if not self.gemini_api_key and not self.openrouter_api_key:
             raise RuntimeError("Configure GEMINI_API_KEY or OPENROUTER_API_KEY before running live forecasts")
 
-        research_notes = ""
+        # Step 0: Free live news & Wikipedia background retrieval ($0, 0 LLM tokens)
+        free_web_notes = gather_free_research(q.title, q.resolution_criteria)
+        research_notes = free_web_notes
         parsed_outputs: list[dict[str, Any]] = []
         models_used: list[str] = []
 
         if self.gemini_api_key:
-            if self._search_grounding_available:
-                research_prompt = (
-                    f"Gather concise, up-to-date factual evidence (dates, official stats, news) relevant to resolving:\n"
-                    f"Question: {q.title}\nResolution criteria: {q.resolution_criteria[:1000]}\n"
-                    f"Provide bullet points with dates and sources."
+            # Pass 1: Outside-view base-rate & historical calibration analyst
+            role_1 = (
+                "Focus on the OUTSIDE VIEW: historical base rates, reference classes, institutional inertia, "
+                "delays/bureaucracy, and regression toward the mean. Guard strongly against overconfidence."
+            )
+            prompt_1 = self._build_prompt(q, research_notes=research_notes, role_instruction=role_1)
+            out_1, used_1 = self._call_gemini(
+                prompt_1,
+                use_search=self._search_grounding_available,
+                preferred_model=self.gemini_model,
+                temperature=0.25,
+            )
+            parsed_outputs.append(_extract_json_block(out_1))
+            models_used.append(f"gemini:{used_1}(outside-view)")
+
+            # Pass 2: Independent inside-view breaking-news catalyst & red-team critic
+            if self.secondary_gemini_model:
+                time.sleep(4.0)  # Respect free-tier 15 RPM limit cleanly
+                role_2 = (
+                    "Focus on the INSIDE VIEW & RED-TEAM CRITIQUE: carefully weigh the latest dated news headlines "
+                    "above, structural breaks, recent policy/regulatory momentum, and concrete ways the base rate "
+                    "could be wrong in either direction. Produce an independent probability estimate."
                 )
-                research_notes = self._call_gemini(research_prompt, use_search=True)
-            prompt = self._build_prompt(q, research_notes=research_notes)
-            out1 = self._call_gemini(prompt, use_search=self._search_grounding_available)
-            parsed_outputs.append(_extract_json_block(out1))
-            models_used.append(f"gemini:{self.gemini_model}")
+                prompt_2 = self._build_prompt(q, research_notes=research_notes, role_instruction=role_2)
+                try:
+                    out_2, used_2 = self._call_gemini(
+                        prompt_2,
+                        use_search=False,
+                        preferred_model=self.secondary_gemini_model,
+                        temperature=0.4,
+                    )
+                    parsed_outputs.append(_extract_json_block(out_2))
+                    models_used.append(f"gemini:{used_2}(news-redteam)")
+                except Exception as exc:
+                    print(f"[WARN] Secondary ensemble pass skipped cleanly: {exc.__class__.__name__}")
+            prompt = prompt_1
         else:
-            prompt = self._build_prompt(q)
+            prompt = self._build_prompt(q, research_notes=research_notes)
 
         if self.openrouter_api_key:
             out2 = self._call_openrouter(prompt)
@@ -272,10 +316,20 @@ Finish with a single fenced ```json block matching:
             if o.get("rationale"):
                 rationales.append(f"### Model Pass {idx}\n{o['rationale']}")
 
+        news_digest_lines = [
+            ln for ln in free_web_notes.splitlines() if ln.startswith("- ") and not ln.startswith("- **")
+        ][:4]
+        news_digest_md = (
+            "### Live News Digest Used\n" + "\n".join(news_digest_lines)
+            if news_digest_lines
+            else "### Live News Digest Used\n- No recent RSS headlines matched; relied on background knowledge and base rates."
+        )
+
         rationale_md = "\n\n".join(
             [
                 header,
                 f"*Models used: {', '.join(models_used)} | Community prediction stripped prior to reasoning.*",
+                news_digest_md,
                 "### Key Factors\n" + "\n".join(f"- {f}" for f in factors[:8]),
                 "\n\n".join(rationales),
             ]

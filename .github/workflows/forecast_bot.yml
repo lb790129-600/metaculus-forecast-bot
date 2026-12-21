@@ -14,6 +14,10 @@ on:
         description: "Max open questions per run"
         required: false
         default: "10"
+      force_reforecast:
+        description: "Force re-forecasting existing questions (true/false)"
+        required: false
+        default: "false"
 
 concurrency:
   group: metaculus-forecast-bot
@@ -44,4 +48,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           METACULUS_TOURNAMENT: ${{ github.event.inputs.tournament || 'auto' }}
-        run: uv run python -m metaculus_bot.main --tournament "$METACULUS_TOURNAMENT" --live --max-questions "${{ github.event.inputs.max_questions || '10' }}"
+        run: |
+          EXTRA_FLAGS=""
+          if [ "${{ github.event.inputs.force_reforecast }}" = "true" ]; then
+            EXTRA_FLAGS="--force-reforecast"
+          fi
+          uv run python -m metaculus_bot.main --tournament "$METACULUS_TOURNAMENT" --live --max-questions "${{ github.event.inputs.max_questions || '10' }}" $EXTRA_FLAGS
