@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -113,7 +114,11 @@ def run_bot(tournament_arg: str, live: bool, max_questions: int, force_reforecas
                     continue
                 # Metaculus /api/posts/ list omits `my_forecasts`; fetch detail (0 LLM tokens)
                 # to accurately skip already-forecasted questions and get full resolution criteria.
-                raw_detail = client.get_post(post_id) if (post_id > 0 and client.token) else raw
+                if post_id > 0 and client.token:
+                    time.sleep(1.2)
+                    raw_detail = client.get_post(post_id)
+                else:
+                    raw_detail = raw
                 if not force_reforecast and has_existing_forecast(raw_detail):
                     print(f"[SKIP] Post #{post_id} already forecasted by bot (0 tokens used).")
                     continue

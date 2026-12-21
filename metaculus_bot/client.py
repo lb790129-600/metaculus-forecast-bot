@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -122,12 +123,27 @@ class MetaculusClient:
     def close(self) -> None:
         self.client.close()
 
+    def _get_with_backoff(self, url: str, params: dict[str, Any] | None = None, max_retries: int = 4) -> httpx.Response:
+        delay = 2.0
+        for attempt in range(max_retries):
+            resp = self.client.get(url, params=params)
+            if resp.status_code != 429:
+                resp.raise_for_status()
+                return resp
+            retry_after = resp.headers.get("Retry-After")
+            wait_s = float(retry_after) if (retry_after and retry_after.replace(".", "", 1).isdigit()) else delay
+            wait_s = min(max(wait_s, 1.5), 30.0)
+            print(f"[INFO] Metaculus 429 rate-limit; backing off {wait_s:.1f}s (attempt {attempt + 1}/{max_retries})")
+            time.sleep(wait_s)
+            delay *= 2.0
+        resp.raise_for_status()
+        return resp
+
     def discover_active_bot_tournaments(self) -> list[str]:
         """Auto-discover ongoing bot-eligible tournaments (plus rolling minibench)."""
         slugs = ["minibench"]
         try:
-            resp = self.client.get(f"{self.base_url}/projects/tournaments/")
-            resp.raise_for_status()
+            resp = self._get_with_backoff(f"{self.base_url}/projects/tournaments/")
             data = resp.json()
             items = data if isinstance(data, list) else data.get("results", [])
             for item in items:
@@ -159,8 +175,7 @@ class MetaculusClient:
             "limit": limit,
             "order_by": "-open_time",
         }
-        resp = self.client.get(f"{self.base_url}/posts/", params=params)
-        resp.raise_for_status()
+        resp = self._get_with_backoff(f"{self.base_url}/posts/", params=params)
         data = resp.json()
         results = data.get("results") if isinstance(data, dict) else data
         if not isinstance(results, list):
@@ -168,8 +183,7 @@ class MetaculusClient:
         return [r for r in results if isinstance(r, dict)]
 
     def get_post(self, post_id: int) -> dict[str, Any]:
-        resp = self.client.get(f"{self.base_url}/posts/{post_id}/")
-        resp.raise_for_status()
+        resp = self._get_with_backoff(f"{self.base_url}/posts/{post_id}/")
         data = resp.json()
         if not isinstance(data, dict):
             raise ValueError(f"Unexpected response for post {post_id}")
