@@ -54,7 +54,7 @@ class AutonomousForecaster:
         self,
         gemini_api_key: str | None = None,
         openrouter_api_key: str | None = None,
-        gemini_model: str = "gemini-4-hydrogen",
+        gemini_model: str = "gemini-3.5-flash-lite",
         openrouter_model: str = "anthropic/claude-sonnet-4",
     ) -> None:
         self.gemini_api_key = (gemini_api_key if gemini_api_key is not None else os.getenv("GEMINI_API_KEY", "")).strip()
@@ -126,23 +126,27 @@ Finish with a single fenced ```json block matching:
         config_kwargs: dict[str, Any] = {"temperature": 0.3}
         if use_search:
             config_kwargs["tools"] = [types.Tool(google_search=types.GoogleSearch())]
-        try:
-            resp = client.models.generate_content(
-                model=self.gemini_model,
-                contents=prompt,
-                config=types.GenerateContentConfig(**config_kwargs),
-            )
-            return resp.text or ""
-        except Exception as exc:
-            err_text = str(exc)
-            if self.gemini_model != "gemini-3.8-flash" and ("404" in err_text or "NOT_FOUND" in err_text):
+        candidates = [self.gemini_model]
+        for fallback in ("gemini-3.5-flash", "gemini-3.8-flash"):
+            if fallback not in candidates:
+                candidates.append(fallback)
+        last_exc: Exception | None = None
+        for model_name in candidates:
+            try:
                 resp = client.models.generate_content(
-                    model="gemini-3.8-flash",
+                    model=model_name,
                     contents=prompt,
                     config=types.GenerateContentConfig(**config_kwargs),
                 )
                 return resp.text or ""
-            raise
+            except Exception as exc:
+                last_exc = exc
+                err_text = str(exc)
+                if any(tok in err_text for tok in ("404", "NOT_FOUND", "503", "UNAVAILABLE", "DEADLINE_EXCEEDED", "timeout")):
+                    continue
+                raise
+        assert last_exc is not None
+        raise last_exc
 
     def _call_openrouter(self, prompt: str) -> str:
         if not self.openrouter_api_key:
