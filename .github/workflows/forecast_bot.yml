@@ -2,8 +2,8 @@ name: Metaculus Forecast Bot
 
 on:
   schedule:
-    # Run every 30 minutes
-    - cron: "*/30 * * * *"
+    # Run twice hourly on off-peak minutes to avoid top-of-hour queue drops
+    - cron: "13,43 * * * *"
   workflow_dispatch:
     inputs:
       tournament:

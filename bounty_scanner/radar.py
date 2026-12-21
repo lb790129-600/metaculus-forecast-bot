@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -26,10 +27,6 @@ def is_actionable_alert(cand: dict[str, Any]) -> bool:
     if int(comp.get("attempt_count") or 0) > 2:
         return False
 
-    reward = cand.get("reward_usd")
-    if not isinstance(reward, (int, float)) or reward < 40:
-        return False
-
     assoc = str(cand.get("author_association") or "").upper()
     source = str(cand.get("source") or "")
     if assoc not in TRUSTED_ROLES and source != "opire_api":
@@ -39,7 +36,24 @@ def is_actionable_alert(cand: dict[str, Any]) -> bool:
     if "Proposed bounty" in body_preview and "_No response_" in body_preview:
         return False
 
-    return True
+    reward = cand.get("reward_usd")
+    if isinstance(reward, (int, float)) and reward >= 40:
+        return True
+
+    # Allow fresh (< 7 days) tscircuit founder-opened 0-PR issues under monthly sponsorship program
+    repo_name = str(cand.get("repo") or "").lower()
+    if repo_name.startswith("tscircuit/") and assoc in TRUSTED_ROLES:
+        created_raw = str(cand.get("created_at") or "")
+        if created_raw:
+            try:
+                created_dt = datetime.fromisoformat(created_raw.replace("Z", "+00:00"))
+                age_days = (datetime.now(timezone.utc) - created_dt).total_seconds() / 86400.0
+                if age_days <= 7.0:
+                    return True
+            except ValueError:
+                return False
+
+    return False
 
 
 def _open_alert_issue(
@@ -49,16 +63,17 @@ def _open_alert_issue(
     cand: dict[str, Any],
 ) -> bool:
     reward = cand.get("reward_usd")
+    reward_label = f"${reward}" if isinstance(reward, (int, float)) else "Sponsorship ($5-$400/mo)"
     target_repo = cand.get("repo")
     issue_num = cand.get("issue_number")
     url = cand.get("url")
-    title = f"🎯 [Bounty Alert] ${reward} — {target_repo}#{issue_num} (0 PR)"
+    title = f"🎯 [Bounty Alert] {reward_label} — {target_repo}#{issue_num} (0 PR)"
     comp = cand.get("competition") or {}
     body = (
         f"## 发现低竞争真实代码悬赏\n\n"
         f"- **原始链接**：{url}\n"
         f"- **标题**：{cand.get('title')}\n"
-        f"- **奖金**：`${reward}` USD（来源：`{cand.get('reward_source')}`）\n"
+        f"- **奖金**：`{reward_label}`（来源：`{cand.get('reward_source')}`）\n"
         f"- **语言**：`{cand.get('language') or '-'}`\n"
         f"- **作者身份**：`{cand.get('author_association') or cand.get('source')}`\n"
         f"- **当前竞争**：Open PR `{comp.get('open_pr_count', 0)}` ｜ Attempt `{comp.get('attempt_count', 0)}` ｜ 评分 `{cand.get('score')}`\n\n"

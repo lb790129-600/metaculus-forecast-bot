@@ -2,8 +2,8 @@ name: Bounty Alert Radar
 
 on:
   schedule:
-    # Run every 2 hours (offset at :15 to avoid top-of-hour queue spikes)
-    - cron: "15 */2 * * *"
+    # Run every 2 hours on off-peak minute to avoid queue spikes
+    - cron: "23 */2 * * *"
   workflow_dispatch:
 
 permissions:

@@ -72,6 +72,7 @@ GITHUB_SEARCH_QUERIES = [
     ("algora_bot_recent", "commenter:algora-pbc[bot] state:open is:issue sort:updated-desc"),
     ("tenstorrent_bounty", "repo:tenstorrent/tt-metal label:bounty state:open"),
     ("cardano_devx", "repo:alwaystrueio/devx-bounties state:open is:issue"),
+    ("tscircuit_founder", "org:tscircuit author:seveibar state:open is:issue no:assignee sort:created-desc"),
 ]
 
 
