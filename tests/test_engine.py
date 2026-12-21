@@ -1,0 +1,177 @@
+"""Unit tests for Track A bounty scanner and Track B Metaculus forecasting bot."""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+
+import pytest
+
+from bounty_scanner.scan import BountyScanner
+from bounty_scanner.scoring import (
+    BountyCandidate,
+    CompetitionStats,
+    analyze_competition,
+    parse_reward_usd,
+    score_bounty,
+)
+from metaculus_bot.calibration import (
+    build_numeric_cdf_201,
+    clamp_binary_prob,
+    extremize_or_shrink,
+    normalize_multiple_choice,
+)
+from metaculus_bot.client import (
+    FORBIDDEN_CP_KEYS,
+    extract_sanitized_question,
+    strip_community_predictions,
+)
+from metaculus_bot.forecaster import _extract_json_block
+
+
+def test_parse_reward_usd_variants() -> None:
+    assert parse_reward_usd("💎 $500 Fix OAuth callback", "", ["bounty"]) == (500, "title")
+    assert parse_reward_usd("Fix bug", "Please fix $PATH handling", ["$250"]) == (250, "label:$250")
+    assert parse_reward_usd("Bug report", "Reward of $1,200 for a clean PR", []) == (1200, "body")
+    assert parse_reward_usd("Bug", "No money here $1 only $PATH", [], ["/bounty $350"]) == (350, "comment")
+    assert parse_reward_usd("Bug", "Just chatting about $PATH and $1", []) == (None, "none")
+
+
+def test_analyze_competition_and_scoring() -> None:
+    now = datetime(2026, 12, 21, 8, 0, 0, tzinfo=timezone.utc)
+    issue = {"number": 42, "assignees": []}
+    comments = [
+        {
+            "user": {"login": "algora-pbc[bot]"},
+            "body": "💎 $400 bounty created at https://algora.io/org/repo",
+            "created_at": "2026-12-18T10:00:00Z",
+        },
+        {
+            "user": {"login": "alice"},
+            "body": "/attempt #42",
+            "created_at": "2026-12-10T10:00:00Z",  # > 7 days ago (stale)
+        },
+    ]
+    prs_empty: list[dict] = []
+    stats_open = analyze_competition(issue, comments, prs_empty, now=now)
+    assert stats_open.algora_confirmed is True
+    assert stats_open.attempt_count == 1
+    assert stats_open.open_pr_count == 0
+    assert stats_open.last_attempt_days_ago is not None and stats_open.last_attempt_days_ago > 10
+
+    prs_busy = [
+        {"title": "Fixes #42", "body": "", "html_url": "https://github.com/org/repo/pull/99"},
+        {"title": "Alt fix", "body": "Closes #42", "html_url": "https://github.com/org/repo/pull/100"},
+    ]
+    stats_busy = analyze_competition(issue, comments, prs_busy, now=now)
+    assert stats_busy.open_pr_count == 2
+
+    c_good = BountyCandidate(
+        source="github:algora",
+        url="https://github.com/org/repo/issues/42",
+        repo="org/repo",
+        issue_number=42,
+        title="Fix bug",
+        reward_usd=400,
+        reward_source="title",
+        language="TypeScript",
+        created_at="2026-12-18T00:00:00Z",
+        repo_pushed_at="2026-12-20T00:00:00Z",
+        competition=stats_open,
+    )
+    c_busy = BountyCandidate(
+        source="github:algora",
+        url="https://github.com/org/repo/issues/43",
+        repo="org/repo",
+        issue_number=43,
+        title="Fix bug",
+        reward_usd=400,
+        reward_source="title",
+        language="TypeScript",
+        created_at="2026-12-18T00:00:00Z",
+        repo_pushed_at="2026-12-20T00:00:00Z",
+        competition=stats_busy,
+    )
+    assert score_bounty(c_good, now=now) > score_bounty(c_busy, now=now) + 50
+
+
+def test_strip_community_predictions() -> None:
+    raw = {
+        "id": 12345,
+        "title": "Will X happen?",
+        "aggregations": {"recency_weighted": {"latest": {"centers": [0.72]}}},
+        "nr_forecasters": 99,
+        "question": {
+            "id": 67890,
+            "type": "binary",
+            "title": "Will X happen?",
+            "description": "Details",
+            "resolution_criteria": "Criteria",
+            "fine_print": "",
+            "community_prediction": 0.72,
+            "metaculus_prediction": 0.75,
+            "my_forecasts": {"latest": 0.5},
+            "forecasts_count": 120,
+        },
+    }
+    stripped = strip_community_predictions(raw)
+    for k in FORBIDDEN_CP_KEYS:
+        assert k not in stripped
+        assert k not in stripped["question"]
+    sq = extract_sanitized_question(raw)
+    assert sq is not None
+    assert sq.post_id == 12345
+    assert sq.question_id == 67890
+    assert sq.question_type == "binary"
+
+
+def test_calibration_binary_and_mc() -> None:
+    assert clamp_binary_prob(0.0) == 0.01
+    assert clamp_binary_prob(1.0) == 0.99
+    pooled = extremize_or_shrink([0.8, 0.9], shrink_toward_base=0.1, base_rate=0.5)
+    assert 0.7 < pooled < 0.9
+
+    mc = normalize_multiple_choice({"A": 2, "B": 1, "C": 0}, ["A", "B", "C"])
+    assert len(mc) == 3
+    assert abs(sum(mc) - 1.0) < 1e-6
+    assert all(p >= 0.004 for p in mc)
+    assert mc[0] > mc[1] > mc[2]
+
+
+def test_numeric_cdf_201_strictly_monotonic() -> None:
+    cdf = build_numeric_cdf_201(
+        {10: 100, 25: 150, 50: 200, 75: 260, 90: 350},
+        range_min=0,
+        range_max=500,
+        open_lower=True,
+        open_upper=True,
+    )
+    assert len(cdf) == 201
+    assert 0.001 <= cdf[0] < cdf[-1] <= 0.999
+    for i in range(1, len(cdf)):
+        assert cdf[i] > cdf[i - 1], f"Non-monotonic at index {i}: {cdf[i-1]} >= {cdf[i]}"
+
+    cdf_closed = build_numeric_cdf_201(
+        {10: 10, 50: 50, 90: 90},
+        range_min=0,
+        range_max=100,
+        open_lower=False,
+        open_upper=False,
+    )
+    assert cdf_closed[0] == 0.0
+    assert cdf_closed[-1] == 1.0
+    for i in range(1, len(cdf_closed)):
+        assert cdf_closed[i] > cdf_closed[i - 1]
+
+
+def test_extract_json_block() -> None:
+    txt = "Some reasoning...\n```json\n{\"probability_yes\": 0.62, \"rationale\": \"ok\"}\n```"
+    parsed = _extract_json_block(txt)
+    assert parsed["probability_yes"] == 0.62
+
+
+def test_spam_and_honeypot_filter() -> None:
+    assert BountyScanner._is_spam_repo("UnsafeLabs/Bounty-Hunters") is True
+    assert BountyScanner._is_spam_repo("zhangjiayang6835-cyber/bounty-plaza") is True
+    assert BountyScanner._is_spam_repo("tenstorrent/tt-metal") is False
+    assert BountyScanner._is_spam_repo("agent402-dev/agent402-toolkit") is False
+
