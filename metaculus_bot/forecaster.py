@@ -58,7 +58,8 @@ class AutonomousForecaster:
         openrouter_api_key: str | None = None,
         groq_api_key: str | None = None,
         gemini_model: str = "gemini-3.5-flash-lite",
-        secondary_gemini_model: str = "gemini-3.1-flash-lite",
+        secondary_gemini_model: str = "gemini-3.6-flash",
+        arbiter_model: str = "gemini-4-helium",
         groq_model: str | None = None,
         openrouter_model: str | None = None,
     ) -> None:
@@ -69,6 +70,7 @@ class AutonomousForecaster:
         self.groq_api_key = (groq_api_key if groq_api_key is not None else os.getenv("GROQ_API_KEY", "")).strip()
         self.gemini_model = gemini_model
         self.secondary_gemini_model = secondary_gemini_model
+        self.arbiter_model = arbiter_model
         resolved_groq = groq_model if groq_model is not None else os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
         self.groq_model = resolved_groq.strip() or "openai/gpt-oss-120b"
         resolved_or = openrouter_model if openrouter_model is not None else os.getenv("OPENROUTER_MODEL", "openrouter/free")
@@ -139,6 +141,7 @@ Finish with a single fenced ```json block matching:
         use_search: bool = True,
         preferred_model: str | None = None,
         temperature: float = 0.3,
+        fallbacks: tuple[str, ...] | None = None,
     ) -> tuple[str, str]:
         if not self.gemini_api_key:
             raise RuntimeError("GEMINI_API_KEY is not configured")
@@ -148,7 +151,12 @@ Finish with a single fenced ```json block matching:
         client = genai.Client(api_key=self.gemini_api_key)
         primary = preferred_model or self.gemini_model
         candidates = [primary]
-        for fallback in (self.gemini_model, "gemini-3.5-flash", "gemini-3.8-flash"):
+        default_fallbacks = (
+            fallbacks
+            if fallbacks is not None
+            else (self.gemini_model, "gemini-3.6-flash", "gemini-3.1-flash-lite")
+        )
+        for fallback in default_fallbacks:
             if fallback not in candidates:
                 candidates.append(fallback)
         last_exc: Exception | None = None
@@ -180,7 +188,7 @@ Finish with a single fenced ```json block matching:
                         continue
                     if any(
                         tok in err_text
-                        for tok in ("404", "NOT_FOUND", "503", "UNAVAILABLE", "DEADLINE_EXCEEDED", "timeout")
+                        for tok in ("404", "NOT_FOUND", "429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "DEADLINE_EXCEEDED", "timeout")
                     ):
                         break
                     raise
@@ -256,13 +264,14 @@ Finish with a single fenced ```json block matching:
                 use_search=self._search_grounding_available,
                 preferred_model=self.gemini_model,
                 temperature=0.25,
+                fallbacks=("gemini-3.1-flash-lite",),
             )
             parsed_outputs.append(_extract_json_block(out_1))
             models_used.append(f"gemini:{used_1}(outside-view)")
 
             # Pass 2: Independent inside-view breaking-news catalyst & red-team critic
             if self.secondary_gemini_model:
-                time.sleep(4.0)  # Respect free-tier 15 RPM limit cleanly
+                time.sleep(3.5)  # Respect free-tier 15 RPM limit cleanly
                 role_2 = (
                     "Focus on the INSIDE VIEW & RED-TEAM CRITIQUE: carefully weigh the latest dated news headlines "
                     "above, structural breaks, recent policy/regulatory momentum, and concrete ways the base rate "
@@ -275,6 +284,7 @@ Finish with a single fenced ```json block matching:
                         use_search=False,
                         preferred_model=self.secondary_gemini_model,
                         temperature=0.4,
+                        fallbacks=("gemini-3.1-flash-lite",),
                     )
                     parsed_outputs.append(_extract_json_block(out_2))
                     models_used.append(f"gemini:{used_2}(news-redteam)")
@@ -293,11 +303,13 @@ Finish with a single fenced ```json block matching:
         )
         prompt_3 = self._build_prompt(q, research_notes=research_notes, role_instruction=role_3)
 
+        external_third_brain_ok = False
         if self.openrouter_api_key:
             try:
                 out_or = self._call_openrouter(prompt_3)
                 parsed_outputs.append(_extract_json_block(out_or))
                 models_used.append(f"openrouter:{self.openrouter_model}(cross-vendor)")
+                external_third_brain_ok = True
                 print(f"[OK] Cross-vendor OpenRouter brain ({self.openrouter_model}) succeeded.")
             except Exception as exc:
                 print(f"[INFO] OpenRouter pass skipped: {exc.__class__.__name__}")
@@ -307,9 +319,33 @@ Finish with a single fenced ```json block matching:
                 out_gq = self._call_groq(prompt_3)
                 parsed_outputs.append(_extract_json_block(out_gq))
                 models_used.append(f"groq:{self.groq_model}(cross-vendor)")
+                external_third_brain_ok = True
                 print(f"[OK] Cross-vendor Groq brain ({self.groq_model}) succeeded.")
             except Exception as exc:
                 print(f"[INFO] Groq pass skipped: {exc.__class__.__name__}")
+
+        if self.gemini_api_key and self.arbiter_model and not external_third_brain_ok:
+            time.sleep(3.5)
+            role_arbiter = (
+                "Act as an independent GENERATION-4 CHIEF ARBITER & SUPERFORECASTER: "
+                "critically audit both historical base rates and the latest dated news headlines above, "
+                "check for cognitive biases, anchoring, or blind spots, and produce a distinct, "
+                "rigorously calibrated probability estimate."
+            )
+            prompt_arbiter = self._build_prompt(q, research_notes=research_notes, role_instruction=role_arbiter)
+            try:
+                out_3, used_3 = self._call_gemini(
+                    prompt_arbiter,
+                    use_search=False,
+                    preferred_model=self.arbiter_model,
+                    temperature=0.3,
+                    fallbacks=("gemma-4-31b-it",),
+                )
+                parsed_outputs.append(_extract_json_block(out_3))
+                models_used.append(f"gen4-arbiter:{used_3}")
+                print(f"[OK] Built-in 3rd brain ({used_3}) succeeded.")
+            except Exception as exc:
+                print(f"[INFO] Built-in 3rd brain skipped cleanly: {exc.__class__.__name__}")
 
         if not parsed_outputs:
             raise RuntimeError("All configured forecasting model passes failed")

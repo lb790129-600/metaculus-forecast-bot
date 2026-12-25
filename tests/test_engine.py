@@ -317,6 +317,50 @@ def test_cross_vendor_openai_compat_routing(monkeypatch: pytest.MonkeyPatch) -> 
     assert "api.groq.com" in called_urls[1]
 
 
+def test_builtin_three_brain_ensemble(monkeypatch: pytest.MonkeyPatch) -> None:
+    import time
+    from metaculus_bot import forecaster as forecaster_mod
+    from metaculus_bot.client import SanitizedQuestion
+    from metaculus_bot.forecaster import AutonomousForecaster
+
+    called_models: list[str] = []
+    probs_by_model = {
+        "gemini-3.5-flash-lite": 0.30,
+        "gemini-3.6-flash": 0.40,
+        "gemini-4-helium": 0.50,
+    }
+
+    monkeypatch.setattr(forecaster_mod, "gather_free_research", lambda *a, **kw: "- Test headline")
+    monkeypatch.setattr(time, "sleep", lambda *a, **kw: None)
+
+    def _fake_call_gemini(self, prompt, use_search=True, preferred_model=None, temperature=0.3, fallbacks=None):
+        called_models.append(str(preferred_model))
+        p = probs_by_model[str(preferred_model)]
+        return (
+            f'```json\n{{"base_rate": 0.35, "probability_yes": {p}, "key_factors": ["f1"], "rationale": "ok"}}\n```',
+            str(preferred_model),
+        )
+
+    monkeypatch.setattr(AutonomousForecaster, "_call_gemini", _fake_call_gemini)
+
+    q = SanitizedQuestion(
+        post_id=999,
+        question_id=999,
+        title="Will test event occur?",
+        question_type="binary",
+        description="Test description",
+        resolution_criteria="Test criteria",
+        fine_print="",
+    )
+    f = AutonomousForecaster(gemini_api_key="dummy_key", openrouter_api_key="", groq_api_key="")
+    res = f.forecast(q)
+
+    assert called_models == ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-4-helium"]
+    assert len(res.models_used) == 3
+    assert "gen4-arbiter:gemini-4-helium" in res.models_used
+    assert 0.30 <= res.prediction_payload["probability_yes"] <= 0.50
+
+
 
 
 
