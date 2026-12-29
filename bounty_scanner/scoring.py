@@ -33,6 +33,50 @@ _REWARD_PATTERNS = [
 _ATTEMPT_PATTERN = re.compile(r"(?:^|\s)/attempt\b|\b/claim\b|\bi['’]?d\s+like\s+to\s+(?:take|work\s+on|claim)\b", re.IGNORECASE)
 _PR_CLOSING_PATTERN_TEMPLATE = r"(?:fix(?:e[sd])?|close[sd]?|resolve[sd]?|ref(?:s|erences)?|#|\bissues/)\s*#?{issue_num}\b"
 
+_HOLD_BODY_MARKERS = (
+    ("pending_approval", "funding and start are pending approval"),
+    ("wait_for_confirmation", "wait for confirmation before starting"),
+    ("pending_host_repo", "pending selection of the host repository"),
+    ("requires_start_confirmation", "you must not commence paid work before receiving a start confirmation"),
+)
+
+
+def detect_bounty_hold_reason(
+    body: str,
+    comments: list[str] | None = None,
+    reward_usd: int | None = None,
+    locked: bool = False,
+) -> str | None:
+    """Detect locked, open-call/pre-approval, or unfunded placeholder bounties."""
+    if locked:
+        return "locked"
+
+    body_lower = (body or "").lower()
+    for code, marker in _HOLD_BODY_MARKERS:
+        if marker in body_lower:
+            return code
+    if "proposed bounty" in body_lower and "_no response_" in body_lower:
+        return "proposed_unconfirmed"
+
+    if comments:
+        has_undeposited_githoney = False
+        has_deposit_confirmed = False
+        has_ten_ada_cmd = False
+        for c in comments:
+            cl = (c or "").lower()
+            if "the next step is to deposit the reward" in cl:
+                has_undeposited_githoney = True
+            if "reward deposited" in cl or "bounty funded" in cl:
+                has_deposit_confirmed = True
+            if "/githoney create-bounty" in cl and "ada=10" in cl:
+                has_ten_ada_cmd = True
+        if has_undeposited_githoney and not has_deposit_confirmed:
+            return "githoney_unfunded"
+        if has_ten_ada_cmd and not has_deposit_confirmed and (reward_usd or 0) >= 200:
+            return "githoney_placeholder_10ada"
+
+    return None
+
 
 @dataclass
 class CompetitionStats:
@@ -66,6 +110,9 @@ class BountyCandidate:
     repo_pushed_at: str | None = None
     repo_stars: int | None = None
     author_association: str | None = None
+    locked: bool = False
+    deep_inspected: bool = False
+    hold_reason: str | None = None
     score: float = 0.0
     score_breakdown: dict[str, float] = field(default_factory=dict)
 
@@ -315,7 +362,118 @@ def score_bounty(candidate: BountyCandidate, now: datetime | None = None) -> flo
     else:
         breakdown["author_trust"] = 0.0
 
+    # 7. Hold penalty (locked / open-call / unfunded placeholder)
+    if candidate.locked or candidate.hold_reason:
+        breakdown["hold_penalty"] = -45.0
+
     total = round(sum(breakdown.values()), 1)
     candidate.score = total
     candidate.score_breakdown = breakdown
     return total
+
+
+_DEVX_REWARD_RE = re.compile(r"###\s*Proposed reward\s*\n+\s*([^\n]+)", re.IGNORECASE)
+_DEVX_USD_NUM_RE = re.compile(r"([1-9]\d{0,2}(?:,\d{3})+|\d+)")
+_DEVX_UPSTREAM_SECTION_RE = re.compile(r"###\s*Upstream issue\s*\n+(.*?)(?:\n###\s|\Z)", re.IGNORECASE | re.DOTALL)
+_DEVX_READINESS_SECTION_RE = re.compile(r"###\s*Readiness\s*\n+(.*?)(?:\n###\s|\Z)", re.IGNORECASE | re.DOTALL)
+_DEVX_GITHUB_ISSUE_URL_RE = re.compile(r"https://github\.com/[^/\s]+/[^/\s]+/issues/\d+")
+_DEVX_GITHONEY_REWARD_RE = re.compile(r"Reward:\s*\*\*([^*]+)\*\*", re.IGNORECASE)
+
+
+def _parse_devx_reward_usd(body: str) -> int:
+    m = _DEVX_REWARD_RE.search(body or "")
+    if not m:
+        return 0
+    line = m.group(1).strip()
+    if "_no response_" in line.lower():
+        return 0
+    nm = _DEVX_USD_NUM_RE.search(line)
+    if not nm:
+        return 0
+    try:
+        return int(nm.group(1).replace(",", ""))
+    except ValueError:
+        return 0
+
+
+def evaluate_devx_issue_gates(issue: dict[str, Any], comments: list[dict[str, Any]]) -> dict[str, Any]:
+    """Evaluate 4 gate-open signals for a single alwaystrueio/devx-bounties issue."""
+    body = str(issue.get("body") or "")
+    locked = bool(issue.get("locked"))
+    unlocked = not locked
+
+    readiness_checked = 0
+    readiness_total = 0
+    rm = _DEVX_READINESS_SECTION_RE.search(body)
+    if rm:
+        sec = rm.group(1)
+        readiness_checked = len(re.findall(r"^\s*-\s*\[x\]", sec, flags=re.IGNORECASE | re.MULTILINE))
+        readiness_total = len(re.findall(r"^\s*-\s*\[[ xX]\]", sec, flags=re.MULTILINE))
+
+    upstream_url = ""
+    upstream_linked = False
+    um = _DEVX_UPSTREAM_SECTION_RE.search(body)
+    if um:
+        usec = um.group(1).strip()
+        url_match = _DEVX_GITHUB_ISSUE_URL_RE.search(usec)
+        if url_match and "pending" not in usec.lower():
+            upstream_linked = True
+            upstream_url = url_match.group(0)
+
+    githoney_reward = ""
+    githoney_funded = False
+    githoney_deposit_pending = False
+    for cm in comments or []:
+        cbody = str(cm.get("body") or "")
+        cl = cbody.lower()
+        rm_gh = _DEVX_GITHONEY_REWARD_RE.search(cbody)
+        if rm_gh:
+            githoney_reward = rm_gh.group(1).strip()
+        if "the next step is to deposit the reward" in cl:
+            githoney_deposit_pending = True
+        if "reward deposited" in cl or "bounty funded" in cl:
+            githoney_funded = True
+            githoney_deposit_pending = False
+    if githoney_reward and githoney_reward.upper() != "10 ADA":
+        if not githoney_deposit_pending:
+            githoney_funded = True
+
+    assignees = issue.get("assignees") if isinstance(issue.get("assignees"), list) else []
+    reward_usd = _parse_devx_reward_usd(body)
+    num = int(issue.get("number") or 0)
+
+    return {
+        "number": num,
+        "title": str(issue.get("title") or "").strip(),
+        "url": str(issue.get("html_url") or f"https://github.com/alwaystrueio/devx-bounties/issues/{num}"),
+        "updated_at": str(issue.get("updated_at") or ""),
+        "reward_usd": reward_usd,
+        "assignees_count": len(assignees),
+        "locked": locked,
+        "unlocked": unlocked,
+        "readiness_checked": readiness_checked,
+        "readiness_total": readiness_total,
+        "upstream_linked": upstream_linked,
+        "upstream_url": upstream_url,
+        "githoney_reward": githoney_reward or "-",
+        "githoney_deposit_pending": githoney_deposit_pending,
+        "githoney_funded": githoney_funded,
+    }
+
+
+def get_devx_open_gate_signals(gates: dict[str, Any], min_reward_usd: int = 1000) -> list[str]:
+    """Return active gate-open reasons for a DevX bounty meeting min_reward_usd."""
+    if int(gates.get("reward_usd") or 0) < min_reward_usd:
+        return []
+    signals: list[str] = []
+    if gates.get("unlocked"):
+        signals.append("Issue 已解锁评论")
+    readiness_checked = int(gates.get("readiness_checked") or 0)
+    if readiness_checked > 0:
+        total = int(gates.get("readiness_total") or 3)
+        signals.append(f"Readiness 已勾选 ({readiness_checked}/{total})")
+    if gates.get("upstream_linked"):
+        signals.append(f"已绑定上游正式 Issue ({gates.get('upstream_url')})")
+    if gates.get("githoney_funded"):
+        signals.append(f"GitHoney 真实赏金/入金 ({gates.get('githoney_reward')})")
+    return signals

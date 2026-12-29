@@ -6,6 +6,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 data/cache/
+data/bounty_gate_state.json
+data/devx_watch_state.json
 *.egg-info/
 dist/
 build/

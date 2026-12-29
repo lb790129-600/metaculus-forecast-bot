@@ -12,6 +12,7 @@ from bounty_scanner.scoring import (
     BountyCandidate,
     CompetitionStats,
     analyze_competition,
+    detect_bounty_hold_reason,
     parse_reward_usd,
     score_bounty,
 )
@@ -359,6 +360,149 @@ def test_builtin_three_brain_ensemble(monkeypatch: pytest.MonkeyPatch) -> None:
     assert len(res.models_used) == 3
     assert "gen4-arbiter:gemini-4-helium" in res.models_used
     assert 0.30 <= res.prediction_payload["probability_yes"] <= 0.50
+
+
+def test_hold_reason_and_radar_guards() -> None:
+    assert detect_bounty_hold_reason("Normal bug fix", [], 500, locked=True) == "locked"
+    assert detect_bounty_hold_reason("Open call. Funding and start are pending approval.", [], 6000) == "pending_approval"
+    assert detect_bounty_hold_reason("Wait for confirmation before starting funded work.", [], 2000) == "wait_for_confirmation"
+    assert detect_bounty_hold_reason(
+        "Real body",
+        ["/githoney create-bounty --tokens ADA=10", "The next step is to deposit the reward."],
+        6000,
+    ) == "githoney_unfunded"
+    assert detect_bounty_hold_reason(
+        "Real body",
+        ["/githoney create-bounty --tokens ADA=10", "Reward deposited successfully!"],
+        6000,
+    ) is None
+    assert detect_bounty_hold_reason("Normal bug fix", [], 500) is None
+
+    # Radar rejects locked, hold_reason, and uninspected scanner dicts
+    assert is_actionable_alert({
+        "reward_usd": 500,
+        "author_association": "OWNER",
+        "source": "github:test",
+        "body_preview": "Clean bug",
+        "deep_inspected": False,
+        "competition": {"open_pr_count": 0, "assignee_count": 0, "attempt_count": 0},
+    }) is False
+    assert is_actionable_alert({
+        "reward_usd": 500,
+        "author_association": "OWNER",
+        "source": "github:test",
+        "body_preview": "Clean bug",
+        "locked": True,
+        "deep_inspected": True,
+        "competition": {"open_pr_count": 0, "assignee_count": 0, "attempt_count": 0},
+    }) is False
+    assert is_actionable_alert({
+        "reward_usd": 500,
+        "author_association": "OWNER",
+        "source": "github:test",
+        "body_preview": "Clean bug",
+        "hold_reason": "githoney_unfunded",
+        "deep_inspected": True,
+        "competition": {"open_pr_count": 0, "assignee_count": 0, "attempt_count": 0},
+    }) is False
+    assert is_actionable_alert({
+        "reward_usd": 500,
+        "author_association": "OWNER",
+        "source": "github:test",
+        "body_preview": "Clean bug",
+        "locked": False,
+        "hold_reason": None,
+        "deep_inspected": True,
+        "competition": {"open_pr_count": 0, "assignee_count": 0, "attempt_count": 0},
+    }) is True
+
+    # Hold penalty reduces candidate score significantly
+    now = datetime(2026, 12, 29, 4, 0, 0, tzinfo=timezone.utc)
+    c_clean = BountyCandidate(
+        source="github:test",
+        url="https://github.com/org/repo/issues/1",
+        repo="org/repo",
+        issue_number=1,
+        title="Real fix",
+        reward_usd=500,
+        reward_source="title",
+        author_association="OWNER",
+    )
+    c_held = BountyCandidate(
+        source="github:test",
+        url="https://github.com/org/repo/issues/2",
+        repo="org/repo",
+        issue_number=2,
+        title="Real fix",
+        reward_usd=500,
+        reward_source="title",
+        author_association="OWNER",
+        locked=True,
+        hold_reason="locked",
+    )
+    assert score_bounty(c_clean, now=now) > score_bounty(c_held, now=now) + 40
+
+
+def test_devx_gate_signal_parser() -> None:
+    from bounty_scanner.scoring import evaluate_devx_issue_gates, get_devx_open_gate_signals
+    from scripts.watch_devx_bounties import evaluate_devx_issue_gates as local_eval
+
+    locked_issue = {
+        "number": 25,
+        "title": "[Bounty] Cardano Deployment Manager",
+        "html_url": "https://github.com/alwaystrueio/devx-bounties/issues/25",
+        "locked": True,
+        "assignees": [],
+        "updated_at": "2026-12-28T21:10:40Z",
+        "body": (
+            "### Upstream issue\n\nPending selection of the host repository.\n\n"
+            "### Proposed reward\n\n6000 USD\n\n"
+            "### Readiness\n\n- [ ] A maintainer has confirmed\n- [ ] Spend approved\n"
+        ),
+    }
+    locked_comments = [
+        {"body": "> Reward: **10 ADA**\nThe next step is to deposit the reward."}
+    ]
+    g_locked = evaluate_devx_issue_gates(locked_issue, locked_comments)
+    assert g_locked == local_eval(locked_issue, locked_comments)
+    assert g_locked["reward_usd"] == 6000
+    assert g_locked["unlocked"] is False
+    assert g_locked["readiness_checked"] == 0
+    assert g_locked["upstream_linked"] is False
+    assert g_locked["githoney_funded"] is False
+    assert g_locked["githoney_deposit_pending"] is True
+    assert get_devx_open_gate_signals(g_locked, min_reward_usd=1000) == []
+
+    open_issue = {
+        "number": 25,
+        "title": "[Bounty] Cardano Deployment Manager",
+        "html_url": "https://github.com/alwaystrueio/devx-bounties/issues/25",
+        "locked": False,
+        "assignees": [],
+        "updated_at": "2027-01-05T10:00:00Z",
+        "body": (
+            "### Upstream issue\n\nhttps://github.com/input-output-hk/cardano-init/issues/99\n\n"
+            "### Proposed reward\n\n6000 USD\n\n"
+            "### Readiness\n\n- [x] A maintainer has confirmed\n- [x] Spend approved\n"
+        ),
+    }
+    open_comments = [
+        {"body": "> Reward: **6000 USDCx**\nBounty funded on-chain."}
+    ]
+    g_open = evaluate_devx_issue_gates(open_issue, open_comments)
+    assert g_open["unlocked"] is True
+    assert g_open["readiness_checked"] == 2
+    assert g_open["upstream_linked"] is True
+    assert g_open["githoney_funded"] is True
+    assert g_open["githoney_deposit_pending"] is False
+    sigs = get_devx_open_gate_signals(g_open, min_reward_usd=1000)
+    assert len(sigs) == 4
+
+    # Small (< $1,000) issues are ignored by the cloud gate-open monitor
+    small_issue = {**open_issue, "number": 5, "body": open_issue["body"].replace("6000 USD", "475 USD")}
+    g_small = evaluate_devx_issue_gates(small_issue, open_comments)
+    assert get_devx_open_gate_signals(g_small, min_reward_usd=1000) == []
+
 
 
 

@@ -21,6 +21,7 @@ from bounty_scanner.scoring import (
     BountyCandidate,
     CompetitionStats,
     analyze_competition,
+    detect_bounty_hold_reason,
     parse_reward_usd,
     score_bounty,
 )
@@ -421,6 +422,8 @@ class BountyScanner:
         body = str(item.get("body") or "")
         labels = [str(l.get("name") or "") for l in (item.get("labels") or []) if isinstance(l, dict)]
         reward_usd, reward_src = parse_reward_usd(title, body, labels)
+        locked = bool(item.get("locked"))
+        hold_reason = detect_bounty_hold_reason(body, None, reward_usd, locked=locked)
         return BountyCandidate(
             source=f"github:{item.get('_query_label', 'search')}",
             url=html_url,
@@ -434,13 +437,15 @@ class BountyScanner:
             updated_at=item.get("updated_at"),
             body_preview=body[:400].replace("\r\n", " ").replace("\n", " "),
             author_association=str(item.get("author_association") or "") or None,
+            locked=locked,
+            hold_reason=hold_reason,
             competition=CompetitionStats(
                 assignee_count=len(item.get("assignees") or []),
                 comment_count=int(item.get("comments") or 0),
             ),
         )
 
-    def run(self, top_inspect: int = 15) -> dict[str, Any]:
+    def run(self, top_inspect: int = 25) -> dict[str, Any]:
         started_at = datetime.now(timezone.utc).isoformat()
         print(f"[INFO] Checking GitHub profile: {self.github_username}")
         github_user = self.check_github_user()
@@ -513,23 +518,27 @@ class BountyScanner:
                 print("[WARN] Stopping deep inspection to preserve GitHub rate limit.")
                 break
 
-            # Verify live open status for Opire-sourced items (catches renamed/closed ghosts)
-            if cand.source == "opire_api":
+            # Verify live open status and issue/PR type for non-search items (e.g., Opire/Algora ghosts)
+            if cand.url not in raw_gh_by_url:
                 issue_obj = self._gh_get(f"https://api.github.com/repos/{cand.repo}/issues/{cand.issue_number}")
-                if isinstance(issue_obj, dict):
-                    if issue_obj.get("state") != "open":
-                        print(f"[FILTER] Dropping closed Opire issue: {cand.repo}#{cand.issue_number}")
-                        closed_urls.add(cand.url)
-                        closed_filtered += 1
-                        continue
-                    if not cand.author_association:
-                        cand.author_association = str(issue_obj.get("author_association") or "") or None
-                    html_url = str(issue_obj.get("html_url") or "")
-                    if html_url and html_url != cand.url:
-                        cand.url = html_url
-                        new_repo = self._repo_from_issue_url(html_url)
-                        if new_repo:
-                            cand.repo = new_repo
+            else:
+                issue_obj = raw_gh_by_url[cand.url]
+            if isinstance(issue_obj, dict):
+                if "pull_request" in issue_obj or str(issue_obj.get("state") or "open").lower() != "open":
+                    kind = "PR" if "pull_request" in issue_obj else "closed issue"
+                    print(f"[FILTER] Dropping {kind}: {cand.repo}#{cand.issue_number}")
+                    closed_urls.add(cand.url)
+                    closed_filtered += 1
+                    continue
+                cand.locked = bool(issue_obj.get("locked"))
+                if not cand.author_association:
+                    cand.author_association = str(issue_obj.get("author_association") or "") or None
+                html_url = str(issue_obj.get("html_url") or "")
+                if html_url and html_url != cand.url:
+                    cand.url = html_url
+                    new_repo = self._repo_from_issue_url(html_url)
+                    if new_repo:
+                        cand.repo = new_repo
 
             if cand.repo not in repo_meta_cache:
                 meta = self._gh_get(f"https://api.github.com/repos/{cand.repo}")
@@ -541,7 +550,7 @@ class BountyScanner:
                 cand.repo_stars = meta.get("stargazers_count")
 
             if cand.repo not in repo_prs_cache:
-                prs = self._gh_get(f"https://api.github.com/repos/{cand.repo}/pulls?state=open&per_page=30")
+                prs = self._gh_get(f"https://api.github.com/repos/{cand.repo}/pulls?state=open&per_page=50")
                 repo_prs_cache[cand.repo] = prs if isinstance(prs, list) else []
 
             comments_data = self._gh_get(
@@ -551,15 +560,16 @@ class BountyScanner:
 
             # Re-parse reward including comments (catches algora-pbc[bot] or /bounty $X comments)
             comment_bodies = [str(cm.get("body") or "") for cm in comments if isinstance(cm, dict)]
-            raw_issue = raw_gh_by_url.get(cand.url) or {
+            raw_issue = issue_obj if isinstance(issue_obj, dict) else {
                 "number": cand.issue_number,
                 "assignees": [{}] * cand.competition.assignee_count,
                 "body": cand.body_preview,
             }
+            full_body = str(raw_issue.get("body") or cand.body_preview)
             if cand.reward_usd is None or cand.reward_source == "body":
                 r_usd, r_src = parse_reward_usd(
                     cand.title,
-                    str(raw_issue.get("body") or cand.body_preview),
+                    full_body,
                     cand.labels,
                     comment_bodies,
                 )
@@ -571,6 +581,13 @@ class BountyScanner:
             if cand.source == "algora_api":
                 comp.algora_confirmed = True
             cand.competition = comp
+            cand.hold_reason = detect_bounty_hold_reason(
+                full_body,
+                comment_bodies,
+                cand.reward_usd,
+                locked=cand.locked,
+            )
+            cand.deep_inspected = True
             score_bounty(cand)
 
         if closed_urls:
@@ -644,7 +661,7 @@ def main() -> None:
     username = os.getenv("GITHUB_USERNAME") or "lb790129-600"
     scanner = BountyScanner(github_token=token, github_username=username)
     try:
-        scanner.run(top_inspect=15)
+        scanner.run(top_inspect=25)
     finally:
         scanner.close()
 
